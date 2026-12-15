@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Martha Ji, CA</title>
+<meta name="claude:search" content="Contact page with email address, social links and a message form that emails the site owner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:start;margin-top:8px}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--rule);border-radius:6px;padding:22px;background:var(--bg)}
+.panel h2{font-size:24px;margin:0 0 10px}
+.email{font-size:19px;font-weight:600;word-break:break-all}
+form.msg{display:grid;gap:14px}
+form.msg label{display:grid;gap:6px;font-weight:600;font-size:15px}
+form.msg input,form.msg select,form.msg textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #b9c3c8;border-radius:4px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+form.msg textarea{min-height:170px;resize:vertical}
+form.msg input:focus,form.msg select:focus,form.msg textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+form.msg button{justify-self:start;font:inherit;font-weight:600;background:var(--teal);color:#fff;border:0;border-radius:4px;padding:11px 20px;cursor:pointer}
+form.msg button:hover,form.msg button:focus-visible{filter:brightness(1.1)}
+.hp{position:absolute;left:-9999px}
+.small{font-size:13px;color:var(--muted);margin:0}
+.row2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Martha Ji, CA</a>
+  <nav><a href="index.html">Home</a><a href="about.html">About me</a><a href="projects.html">Audit projects</a><a href="field-notes.html">Field Notes</a><a href="reading-list.html">Reading list</a><a href="interviews.html">Interviews</a><a href="rest-is-history.html">History</a><a href="contact.html" aria-current="page">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Contact</h1>
+  <p>Questions about a project, a story for Behind the Numbers, or just to say hello. I read every message.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="contact-grid">
+    <div class="panel">
+      <h2>Email</h2>
+      <p><a class="email" href="mailto:mingzhouji036@gmail.com">mingzhouji036@gmail.com</a></p>
+      <p class="small">I usually reply within a few days.</p>
+      <h2 style="margin-top:26px">Elsewhere</h2>
+      <p id="nolinks" class="muted" hidden>Links coming soon.</p>
+      <div class="tiles" style="grid-template-columns:1fr 1fr;gap:10px">
+        <a class="tile" style="padding:14px" href="#" data-link="linkedin"><h2 style="font-size:19px">LinkedIn</h2><em style="padding-top:2px">Connect →</em></a>
+        <a class="tile" style="padding:14px" href="#" data-link="github"><h2 style="font-size:19px">GitHub</h2><em style="padding-top:2px">Code →</em></a>
+        <a class="tile" style="padding:14px" href="#" data-link="tableau"><h2 style="font-size:19px">Tableau</h2><em style="padding-top:2px">Dashboards →</em></a>
+        <a class="tile" style="padding:14px" href="#" data-link="medium"><h2 style="font-size:19px">Medium</h2><em style="padding-top:2px">Articles →</em></a>
+      </div>
+    </div>
+
+    <div class="panel" id="message">
+      <h2>Send me a message</h2>
+      <form class="msg" id="contact-form" method="POST" action="https://formsubmit.co/mingzhouji036@gmail.com">
+        <div class="row2">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label>What is it about?
+          <select name="topic" id="topic">
+            <option>General question</option>
+            <option>One of your projects</option>
+            <option value="Behind the Numbers - I have a story">Behind the Numbers: I have a story to tell</option>
+            <option>A role or opportunity</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" required placeholder="Write your message here"></textarea></label>
+        <input type="hidden" name="_subject" value="New message from your website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="next" value="">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Send message</button>
+        <p class="small">Your name, email and message are sent to me by email using FormSubmit, a form-forwarding service. I use them only to reply.</p>
+      </form>
+    </div>
+  </div>
+<script src="links.js"></script>
+<script>
+(() => {
+  const f = document.getElementById("contact-form");
+  if (typeof LINKS !== "undefined" && LINKS.contact_form) f.action = LINKS.contact_form;
+  document.getElementById("next").value = new URL("thanks.html", location.href).href;
+  const t = new URLSearchParams(location.search).get("topic");
+  if (t === "story") document.getElementById("topic").value = "Behind the Numbers - I have a story";
+})();
+</script>
+</main>
+
+<footer><div class="wrap">Personal learning projects using public information only. Not affiliated with any firm named or described.</div></footer>
+</body>
+</html>

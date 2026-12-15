@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit projects | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Martha Ji, CA</a>
+  <nav><a href="index.html">Home</a><a href="about.html">About me</a><a href="projects.html" aria-current="page">Audit projects</a><a href="field-notes.html">Field Notes</a><a href="reading-list.html">Reading list</a><a href="interviews.html">Interviews</a><a href="rest-is-history.html">History</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Audit projects</h1>
+  <p>Internal audit analytics on public data. Use the buttons to filter by topic, and click a project to open it.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="filters" id="filters"></div>
+
+  <div class="cards" id="list">
+    <div class="card" data-tags="Python,Excel,Tableau,ESG,SFDR">
+      <div>
+        <p class="muted" style="margin:0 0 4px;font-size:14px"><time datetime="2026-12-14">14 December 2026</time></p>
+        <h2><a href="projects/esg-claims.html">ESG fund claims: does the portfolio match the promise?</a></h2>
+        <p class="muted">A full internal audit of an Article 8 ESG bond fund: binding commitments, ESMA fund-name rules, a screen of every holding, and the website investors see.</p>
+        <div class="tags"></div>
+        <a href="projects/esg-claims.html">Open project →</a>
+      </div>
+      <div class="figs" style="margin:0"><div><b>12</b>audit tests</div><div><b>334</b>issuers screened</div></div>
+    </div>
+    <div class="card" data-tags="Python,Excel,Tableau,Regulatory capital">
+      <div>
+        <p class="muted" style="margin:0 0 4px;font-size:14px"><time datetime="2026-12-14">14 December 2026</time></p>
+        <h2><a href="projects/mifidpru.html">MIFIDPRU 8 disclosure review</a></h2>
+        <p class="muted">Eight UK investment firms' public capital and pay disclosures: re-performed, benchmarked and scored for completeness. The firm names are fictional.</p>
+        <div class="tags"></div>
+        <a href="projects/mifidpru.html">Open project →</a>
+      </div>
+      <img src="assets/01_reconciliation_exceptions.png" alt="Arithmetic exceptions by firm">
+    </div>
+    <div class="card" data-tags="Python,Excel,Stewardship,Full audit cycle">
+      <div>
+        <p class="muted" style="margin:0 0 4px;font-size:14px"><time datetime="2026-12-14">14 December 2026</time></p>
+        <h2><a href="projects/stewardship.html">Stewardship claims vs evidence</a></h2>
+        <p class="muted">A full internal audit of an asset manager's stewardship claims, tested against 146,218 proxy votes from regulatory filings.</p>
+        <div class="tags"></div>
+        <a href="projects/stewardship.html">Open project →</a>
+      </div>
+      <div class="figs" style="margin:0"><div><b>12</b>claims tested</div><div><b>15</b>audit tests</div></div>
+    </div>
+    <div class="card" data-tags="Python,Excel,Controls testing,Fund valuation">
+      <div>
+        <p class="muted" style="margin:0 0 4px;font-size:14px"><time datetime="2026-12-05">5 December 2026</time></p>
+        <h2><a href="projects/pricing-control.html">Pricing control failure: a fund valuation case study</a></h2>
+        <p class="muted">A stale bond price overstated a fund's NAV. I traced which of eight controls should have caught it, and re-performed the tests in Python and Excel on dummy data.</p>
+        <div class="tags"></div>
+        <a href="projects/pricing-control.html">Open project →</a>
+      </div>
+      <div class="figs" style="margin:0"><div><b>£4.845m</b>overvaluation</div><div><b>8</b>controls assessed</div></div>
+    </div>
+    <div class="card" data-tags="Research,Excel,SOX,SOC 1,Data analytics">
+      <div>
+        <p class="muted" style="margin:0 0 4px;font-size:14px"><time datetime="2026-12-02">2 December 2026</time></p>
+        <h2><a href="projects/regulatory-controls.html">Where regulators find control failures that SOX 404 and SOC 1 miss</a></h2>
+        <p class="muted">Which control failures lead to regulatory action against asset managers, how they compare with the risks firms disclose, and how much SOX 404 and SOC 1 cover them.</p>
+        <div class="tags"></div>
+        <a href="projects/regulatory-controls.html">Open project →</a>
+      </div>
+      <div class="figs" style="margin:0"><div><b>20</b>SEC cases, 2018 to 2026</div><div><b>$1.28bn</b>of $1.50bn penalties in low-coverage areas</div></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">Personal learning projects using public information only. Not affiliated with any firm named or described.</div></footer>
+
+<script>
+{
+  const cards = [...document.querySelectorAll('#list .card')];
+  const all = new Set();
+  for (const c of cards) {
+    const tags = c.dataset.tags.split(',');
+    tags.forEach(t => all.add(t));
+    const box = c.querySelector('.tags');
+    for (const t of tags) { const s = document.createElement('span'); s.textContent = t; box.append(s); }
+  }
+  const bar = document.getElementById('filters');
+  const show = tag => {
+    for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.tag === tag);
+    for (const c of cards) c.hidden = tag !== 'All' && !c.dataset.tags.split(',').includes(tag);
+  };
+  for (const t of ['All', ...all]) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = t; b.dataset.tag = t;
+    b.addEventListener('click', () => show(t));
+    bar.append(b);
+  }
+  show('All');
+}
+</script>
+<script src="links.js"></script>
+</body>
+</html>

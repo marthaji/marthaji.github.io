@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stewardship claims vs evidence | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Martha Ji, CA</a>
+  <nav><a href="../index.html">Home</a><a href="../about.html">About me</a><a href="../projects.html" aria-current="page">Audit projects</a><a href="../field-notes.html">Field Notes</a><a href="../reading-list.html">Reading list</a><a href="../interviews.html">Interviews</a><a href="../rest-is-history.html">History</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p><a href="../projects.html">← All projects</a></p>
+  <p style="margin:0 0 6px;color:#d9ecee"><time datetime="2026-12-14">14 December 2026</time></p>
+  <h1>Stewardship claims vs evidence</h1>
+  <p>A full internal audit of a global asset manager's public stewardship claims, from planning to report. I tested what the manager says about its proxy voting against what its own regulatory filings show.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="figs"><div><b>12</b>public claims tested</div><div><b>15</b>audit tests</div><div><b>146,218</b>vote records from 66 SEC filings</div><div><b>8</b>findings; opinion: needs improvement</div></div>
+
+  <p class="muted">Repository available on request.</p>
+
+  <nav class="toc" aria-label="Sections"><a href="#cycle">Audit cycle</a><a href="#scope">Scope and risks</a><a href="#results">Test results</a><a href="#recon">Re-performance</a><a href="#independent">Independent data</a><a href="#filings">Filing accuracy</a><a href="#behaviour">Voting behaviour</a><a href="#findings">Findings</a><a href="#limits">Limitations</a></nav>
+
+  <section class="sec" id="cycle">
+    <h2>The audit cycle</h2>
+    <p class="lede">The project follows a full internal audit cycle, with a working paper behind each step.</p>
+    <div class="flow">
+      <div><b>1. Planning</b><small>Objective, scope, criteria and rating scales in a planning memo</small></div>
+      <div><b>2. Claims register</b><small>12 public claims, each with its source and page</small></div>
+      <div><b>3. Risk and control matrix</b><small>5 risks mapped to expected controls and tests</small></div>
+      <div><b>4. Audit programme</b><small>15 tests, each with a procedure and evidence reference</small></div>
+      <div><b>5. Fieldwork</b><small>Re-performance, plus an independent dataset of 146,218 votes from SEC filings</small></div>
+      <div><b>6. Findings and report</b><small>8 findings in criteria-condition-cause-consequence format; opinion: needs improvement</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="scope">
+    <h2>Scope and risks</h2>
+    <p class="lede">The claims came from the manager's stewardship policy and its two-part annual stewardship report. The independent evidence was the full proxy voting records of its US registered funds, filed with the SEC on Form N-PX.</p>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Five risks drove the test design</h3>
+        <table class="tbl"><thead><tr><th>Risk</th><th>Inherent</th><th>Tests</th></tr></thead><tbody>
+          <tr><td>Stewardship disclosures overstate or misstate activity</td><td><span class="pill fail">High</span></td><td>T02, T06, T10, T14</td></tr>
+          <tr><td>Regulatory voting filings are inaccurate or late</td><td><span class="pill fail">High</span></td><td>T03, T04</td></tr>
+          <tr><td>Votes not cast in line with policy, or applied inconsistently</td><td><span class="pill warn">Medium</span></td><td>T05, T07, T08, T13</td></tr>
+          <tr><td>Conflicts of interest influence votes</td><td><span class="pill warn">Medium</span></td><td>T11</td></tr>
+          <tr><td>Transparency commitments not met</td><td><span class="pill warn">Medium</span></td><td>T09, T12, T15</td></tr>
+        </tbody></table>
+      </div>
+      <div class="fig">
+        <h3>The independent data covers each team's voting to a different extent</h3>
+        <p class="cap">Proposals found in US fund filings as a share of the proposals in the manager's own report, 2025 meetings.</p>
+        <div id="c-cover"></div>
+        <p class="src">Regulatory filings cover US registered funds only. Low coverage for the quantitative team means its differences are a scope limit, not an exception.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="results">
+    <h2>Test results</h2>
+    <div class="fig">
+      <h3>Seven of 15 tests passed; three found exceptions</h3>
+      <div id="c-tests"></div>
+    </div>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>Test</th><th>Objective and procedure</th><th>Result</th></tr></thead><tbody><tr><td>T01</td><td><b>Sources are current</b><br><span class='muted'>Confirmed the policy and both reports are the latest published versions</span></td><td><span class='pill pass'>Pass</span></td></tr><tr><td>T02</td><td><b>Reported voting statistics are accurate</b><br><span class='muted'>Re-added every row and column of the voting tables</span></td><td><span class='pill fail'>Exception</span></td></tr><tr><td>T03</td><td><b>Public voting records are filed</b><br><span class='muted'>Checked all 66 fund filings were made by the 31 August deadline</span></td><td><span class='pill pass'>Pass</span></td></tr><tr><td>T04</td><td><b>Public voting data is accurate</b><br><span class='muted'>Tested the plausibility of the management-recommendation field; verified one record to the issuer's proxy statement</span></td><td><span class='pill fail'>Exception</span></td></tr><tr><td>T05</td><td><b>Votes against management are used</b><br><span class='muted'>Counted management proposals opposed, by team</span></td><td><span class='pill pass'>Pass</span></td></tr><tr><td>T06</td><td><b>Reported voting rates are reasonable</b><br><span class='muted'>Recalculated opposition and support rates independently from regulatory filings</span></td><td><span class='pill pass'>Pass with caveats</span></td></tr><tr><td>T07</td><td><b>Voting policy applied consistently</b><br><span class='muted'>Found proposals where funds in the same team voted in opposite directions</span></td><td><span class='pill warn'>Observation</span></td></tr><tr><td>T08</td><td><b>Shareholder proposals judged on merits</b><br><span class='muted'>Analysed support by theme of proposal</span></td><td><span class='pill pass'>Pass (limited)</span></td></tr><tr><td>T09</td><td><b>Full voting records are public</b><br><span class='muted'>Followed every link cited in the report to vote-level records</span></td><td><span class='pill fail'>Exception</span></td></tr><tr><td>T10</td><td><b>Reports approved before publication</b><br><span class='muted'>Looked for an approval or sign-off statement</span></td><td><span class='pill neutral'>Not testable</span></td></tr><tr><td>T11</td><td><b>Conflicts: parent company shares</b><br><span class='muted'>Found and reviewed every vote on the parent company's shares</span></td><td><span class='pill pass'>Pass with observation</span></td></tr><tr><td>T12</td><td><b>UK Stewardship Code coverage</b><br><span class='muted'>Mapped the report index to the Code and checked the FRC signatory list</span></td><td><span class='pill warn'>Observation</span></td></tr><tr><td>T13</td><td><b>All eligible proxies voted</b><br><span class='muted'>Counted proposals with no vote cast and identified the issuers</span></td><td><span class='pill warn'>Observation</span></td></tr><tr><td>T14</td><td><b>Headline figures are accurate</b><br><span class='muted'>Re-added the assets-under-management breakdown</span></td><td><span class='pill pass'>Pass</span></td></tr><tr><td>T15</td><td><b>UK entity statement is current</b><br><span class='muted'>Reviewed the UK entity's shareholder-engagement statement</span></td><td><span class='pill warn'>Observation</span></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="recon">
+    <h2>Re-performance of the published voting statistics</h2>
+    <p class="lede">Each team's votes are reported as supported, opposed and abstained. I re-added every row and column and compared the result with the stated totals.</p>
+    <div class="fig">
+      <h3>The fundamental equity team's tables reconcile; the other two teams' do not</h3>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Team</th><th>Table</th><th>Re-added less stated total</th><th>Result</th></tr></thead><tbody><tr><td>Fundamental equity</td><td>Management proposals</td><td class='n'>Reconciles</td><td><span class='pill pass'>Agrees</span></td></tr><tr><td>Fundamental equity</td><td>Shareholder proposals</td><td class='n'>Reconciles</td><td><span class='pill pass'>Agrees</span></td></tr><tr><td>Quantitative equity</td><td>Management proposals</td><td class='n'>-25</td><td><span class='pill fail'>Exception</span></td></tr><tr><td>Quantitative equity</td><td>Shareholder proposals</td><td class='n'>-12</td><td><span class='pill fail'>Exception</span></td></tr><tr><td>Listed real estate</td><td>Management proposals</td><td class='n'>+2</td><td><span class='pill fail'>Exception</span></td></tr><tr><td>Listed real estate</td><td>Shareholder proposals</td><td class='n'>Reconciles</td><td><span class='pill pass'>Agrees</span></td></tr></tbody></table></div>
+      <p class="src">31 checks in total, covering every row, column and grand total, plus the assets-under-management breakdown. 28 agree.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="independent">
+    <h2>Reported rates against an independent recalculation</h2>
+    <p class="lede">From 66 SEC filings (146,218 vote records) I rebuilt each team's 2025 voting record, counting each proposal once even when several funds voted on it.</p>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Management proposals opposed: the fundamental team's figure is matched almost exactly</h3>
+        <div id="c-opp"></div>
+      </div>
+      <div class="fig">
+        <h3>Shareholder proposals supported: close for the fundamental team, wider gaps where coverage is low</h3>
+        <div id="c-sh"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="filings">
+    <h2>Accuracy of the regulatory filings</h2>
+    <p class="lede">Each vote record in an N-PX filing states how the fund voted and what the company's management recommended. Management almost never recommends voting against its own proposal, or for a shareholder proposal it opposes, so I tested every single-vote record for those two patterns.</p>
+    <div class="fig">
+      <h3>About 1 in 15 records shows an implausible management recommendation, and almost all are votes against management</h3>
+      <p class="cap">Records where the filed management recommendation is implausible, by how the fund voted, per filing year (equity and listed real estate funds).</p>
+      <div id="c-mr"></div>
+      <p class="src">Base: 59,915 single-vote records (year to June 2025) and 59,602 (year to June 2026). Verified example: Meta Platforms' 2025 equity incentive plan, where the proxy statement shows the board recommended FOR and the filing shows AGAINST.</p>
+    </div>
+    <div class="callout bad"><b>Why it matters (F01, High).</b> Anyone using these filings to judge how often the manager opposes management, such as clients, ratings providers or regulators, would see votes against management recorded as votes with it. Recommended action: investigate the data mapping with the vote agent, refile if confirmed, and add a plausibility check before filing.</div>
+  </section>
+
+  <section class="sec" id="behaviour">
+    <h2>Voting behaviour</h2>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Support varies widely by theme, consistent with judging each proposal on its merits</h3>
+        <p class="cap">Share of voted shareholder proposals supported, 2025 meetings (themes with 20 or more votes). Teal = fundamental equity team, grey = quantitative equity team.</p>
+        <div id="c-theme"></div>
+      </div>
+      <div>
+        <div class="fig">
+          <h3>Funds in the same team rarely vote in opposite directions</h3>
+          <p class="cap">Shared proposals voted both for and against by funds in the same team.</p>
+          <div id="c-cons"></div>
+        </div>
+        <div class="fig" style="margin-top:18px">
+          <h3>1,249 proposals had no vote cast, mostly at Swiss issuers</h3>
+          <p class="cap">Proposals at 2025 meetings with no vote cast by any fund in the team.</p>
+          <div id="c-nv"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="findings">
+    <h2>Findings</h2>
+    <p class="lede">Overall opinion: <b>needs improvement</b>. The stewardship activity described appears genuine, but controls over the accuracy of published voting data need strengthening.</p>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>ID</th><th>Rating</th><th>Finding</th></tr></thead><tbody><tr><td>F01</td><td><span class='pill High'>High</span></td><td><b>Management recommendations appear misrecorded in regulatory voting filings</b><br><span class='muted'>About 6.6% to 6.7% of single-vote records (4,041 and 3,943 in the two filing years) show management recommending against its own proposal or for a shareholder proposal. In almost all of them the fund voted against management, so these votes look like votes with management. One example was checked to the issuer's proxy statement: the board recommended FOR; the filing shows AGAINST.</span></td></tr><tr><td>F02</td><td><span class='pill Medium'>Medium</span></td><td><b>Some voting tables in the annual report do not add up</b><br><span class='muted'>The quantitative equity team's management votes are 25 short of the stated total and shareholder votes are 12 short. The listed real estate team's management votes are 2 over. The fundamental equity team's tables reconcile in full.</span></td></tr><tr><td>F03</td><td><span class='pill Medium'>Medium</span></td><td><b>A cited 'full voting record' shows only a summary</b><br><span class='muted'>The report says the quantitative team's full voting results are public at a given web page. The page shows summary charts only, and its latest engagement report is a year old.</span></td></tr><tr><td>F04</td><td><span class='pill Low'>Low</span></td><td><b>Unvoted proposals are not explained</b><br><span class='muted'>1,249 proposals at 2025 meetings had no vote cast, mostly at Swiss issuers, where share registration rules commonly apply. Reasons are not disclosed.</span></td></tr><tr><td>F07</td><td><span class='pill Low'>Low</span></td><td><b>Stewardship Code signatory scope is not stated</b><br><span class='muted'>Only two of the group's businesses appear on the regulator's signatory list, but the report covers the whole group without saying which entities are signatories.</span></td></tr><tr><td>F08</td><td><span class='pill Low'>Low</span></td><td><b>Drafting points in published materials</b><br><span class='muted'>A case-study heading that doesn't match its content, a policy referred to by an old name, a report labelled with the wrong year, and an undated statement.</span></td></tr><tr><td>F05</td><td><span class='pill Observation'>Observation</span></td><td><b>Votes on the parent company's shares are not explained</b><br><span class='muted'>An index fund voted on all 26 of the parent company's proposals across two years, including for an independent-chair proposal against management's recommendation. This is allowed under the policy, but how such votes are decided isn't disclosed.</span></td></tr><tr><td>F06</td><td><span class='pill Observation'>Observation</span></td><td><b>Funds in the same team occasionally vote differently</b><br><span class='muted'>4 of 4,195 shared proposals (fundamental team) and 6 of 9,001 (quantitative team) were voted both for and against. The policy allows discretion; only one example is disclosed.</span></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="limits">
+    <h2>Limitations</h2>
+    <ul>
+      <li>Only public information was used. Internal controls, such as approval of the reports, could not be tested.</li>
+      <li>Regulatory filings cover US registered funds only, so they are a subset of each team's voting.</li>
+      <li>Funds were assigned to teams by name, and the 2025 view combines meetings from two filing years.</li>
+      <li>The cause of F01 has not been confirmed with the manager. A pattern across thousands of records, plus one verified example, is a lead to investigate, not a conclusion.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer><div class="wrap">Personal learning project using public information only. The manager is not named. Not affiliated with any firm.</div></footer>
+<script src="../charts.js"></script>
+<script>
+{
+
+hbars("c-cover", [{"label": "Fundamental equity", "value": 90, "text": "90%", "cls": "hi"}, {"label": "Quantitative equity", "value": 37, "text": "37%", "cls": "hi"}, {"label": "Listed real estate", "value": 61, "text": "61%", "cls": "hi"}], {max: 100});
+stack("c-tests", [{"label": "Passed", "value": 7, "cls": "pass"}, {"label": "Observation", "value": 4, "cls": "warn"}, {"label": "Exception", "value": 3, "cls": "fail"}, {"label": "Not testable", "value": 1, "cls": "neutral"}]);
+pairbars("c-opp", [{"label": "Fundamental equity", "a": 2.8, "b": 2.9, "at": "2.8%", "bt": "2.9%"}, {"label": "Quantitative equity", "a": 7.3, "b": 5.9, "at": "7.3%", "bt": "5.9%"}, {"label": "Listed real estate", "a": 1.9, "b": 2.6, "at": "1.9%", "bt": "2.6%"}], {max: 8, la: "Reported by the manager", lb: "Recalculated from filings"});
+pairbars("c-sh", [{"label": "Fundamental equity", "a": 28.7, "b": 29.5, "at": "28.7%", "bt": "29.5%"}, {"label": "Quantitative equity", "a": 25.6, "b": 32.0, "at": "25.6%", "bt": "32.0%"}, {"label": "Listed real estate", "a": 57.1, "b": 66.7, "at": "57.1%", "bt": "66.7%"}], {max: 70, la: "Reported by the manager", lb: "Recalculated from filings"});
+const mrEl = document.getElementById("c-mr");
+const yrs = {"Year to June 2025": [{"label": "Fund voted against management", "value": 3961, "cls": "fail"}, {"label": "Abstain or frequency vote", "value": 66, "cls": "neutral"}, {"label": "Fund voted with management", "value": 14, "cls": "pass"}], "Year to June 2026": [{"label": "Fund voted against management", "value": 3844, "cls": "fail"}, {"label": "Abstain or frequency vote", "value": 73, "cls": "neutral"}, {"label": "Fund voted with management", "value": 26, "cls": "pass"}]};
+mrEl.innerHTML = Object.entries(yrs).map(([k, parts], i) => `<p style="margin:${i ? 16 : 0}px 0 6px;font-weight:600">${k}: ${parts.reduce((s, p) => s + p.value, 0).toLocaleString("en-GB")} records</p><div id="mr${i}"></div>`).join("");
+Object.values(yrs).forEach((parts, i) => stack("mr" + i, parts));
+hbars("c-theme", [{"label": "Fundamental equity: Governance", "value": 52.9, "text": "53% (n=70)", "cls": "hi", "tip": "Fundamental equity, Governance: 37 for, 32 against of 70 voted"}, {"label": "Quantitative equity: Governance", "value": 46.6, "text": "47% (n=320)", "cls": "", "tip": "Quantitative equity, Governance: 149 for, 170 against of 320 voted"}, {"label": "Quantitative equity: Compensation", "value": 42.1, "text": "42% (n=76)", "cls": "", "tip": "Quantitative equity, Compensation: 32 for, 40 against of 76 voted"}, {"label": "Fundamental equity: Compensation", "value": 32.0, "text": "32% (n=25)", "cls": "hi", "tip": "Fundamental equity, Compensation: 8 for, 17 against of 25 voted"}, {"label": "Quantitative equity: Social", "value": 23.7, "text": "24% (n=219)", "cls": "", "tip": "Quantitative equity, Social: 52 for, 166 against of 219 voted"}, {"label": "Fundamental equity: Environment/climate", "value": 16.3, "text": "16% (n=43)", "cls": "hi", "tip": "Fundamental equity, Environment/climate: 7 for, 36 against of 43 voted"}, {"label": "Fundamental equity: Social", "value": 15.9, "text": "16% (n=82)", "cls": "hi", "tip": "Fundamental equity, Social: 13 for, 67 against of 82 voted"}, {"label": "Quantitative equity: Environment/climate", "value": 3.4, "text": "3% (n=118)", "cls": "", "tip": "Quantitative equity, Environment/climate: 4 for, 114 against of 118 voted"}], {max: 70});
+hbars("c-cons", [{"label": "Fundamental equity", "value": 4, "text": "4 of 4,195", "cls": "warn"}, {"label": "Quantitative equity", "value": 6, "text": "6 of 9,001", "cls": "warn"}, {"label": "Listed real estate", "value": 0, "text": "0 of 722", "cls": "hi"}], {max: 8});
+hbars("c-nv", [{"label": "Fundamental equity", "value": 192, "text": "192", "cls": "warn"}, {"label": "Quantitative equity", "value": 1016, "text": "1,016", "cls": "warn"}, {"label": "Listed real estate", "value": 41, "text": "41", "cls": "warn"}], {max: 1100});
+
+}
+</script>
+<script src="../links.js"></script>
+</body>
+</html>

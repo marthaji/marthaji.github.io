@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing control failure | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Martha Ji, CA</a>
+  <nav><a href="../index.html">Home</a><a href="../about.html">About me</a><a href="../projects.html" aria-current="page">Audit projects</a><a href="../field-notes.html">Field Notes</a><a href="../reading-list.html">Reading list</a><a href="../interviews.html">Interviews</a><a href="../rest-is-history.html">History</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p><a href="../projects.html">← All projects</a></p>
+  <p style="margin:0 0 6px;color:#d9ecee"><time datetime="2026-12-05">5 December 2026</time></p>
+  <h1>Pricing control failure: a fund valuation case study</h1>
+  <p>A bond's price stopped updating and a fund was overvalued for 14 business days. I calculated the NAV impact and compensation, assessed all eight pricing controls for design and operation, and re-performed the tests in Python and Excel on a dummy dataset. The firm, the bond and all the figures are fictional.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="figs"><div><b>£4.845m</b>overvaluation of one holding</div><div><b>0.76%</b>of NAV, above the 0.5% threshold</div><div><b>~£212k</b>investor compensation</div><div><b>8</b>controls assessed, 6 tested in detail</div></div>
+
+  <p><a class="btn main" href="#" data-link="pricing_repo">View code on GitHub</a></p>
+
+  <nav class="toc" aria-label="Sections"><a href="#what">What happened</a><a href="#nav">NAV impact</a><a href="#controls">The eight controls</a><a href="#tests">Testing</a><a href="#stale">Stale-price analytics</a><a href="#overrides">Overrides</a><a href="#sampling">Why test everything</a><a href="#design">Design vs operation</a><a href="#build">How I built it</a></nav>
+
+  <section class="sec" id="what">
+    <h2>What happened</h2>
+    <p class="lede">Harbourline Asset Management (fictional) held £9.5m face value of a Corvane Industrial bond. On 3 June the bond's value fell from 92 to 41 per £100. The pricing vendor's feed froze at 92 for 14 business days, until a broker quote exposed the error and the price was overridden on 23 June.</p>
+    <div class="fig">
+      <h3>The fund kept pricing the bond at 92 for 14 business days after it fell to 41</h3>
+      <p class="cap">Price per £100 face value, 1 May to 30 June 2026. The shaded gap is the overvaluation.</p>
+      <div class="scroll"><svg id="c-price" class="svgbox" viewBox="0 0 760 300" role="img" aria-label="Line chart: price used stays at 92 until 22 June while fair price drops to 41 on 3 June"></svg></div>
+      <p class="src">The stale-price check (C3) that should have flagged this had been switched off since 14 March. Case study and figures are fictional.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="nav">
+    <h2>NAV impact and compensation</h2>
+    <div class="grid2">
+      <div class="fig">
+        <h3>The holding was overvalued by £4.845m</h3>
+        <div id="c-val"></div>
+        <p class="src">(92 − 41) × £9.5m ÷ 100 = £4,845,000.</p>
+      </div>
+      <div class="fig">
+        <h3>At 0.76% of NAV, the error was over the 0.5% materiality threshold</h3>
+        <div id="c-mat"></div>
+        <p class="src">£4.845m ÷ £640m published NAV = 0.757% (0.763% against the true NAV of £635.2m). UK funds commonly use a 0.5% threshold for this kind of fund.</p>
+      </div>
+    </div>
+    <div class="fig">
+      <h3>Investors who dealt at the wrong price were owed about £212,000</h3>
+      <p class="cap">Dealing during the 14 error days, multiplied by the 0.757% error.</p>
+      <div id="c-comp"></div>
+      <p class="src">Redeeming investors were overpaid out of the fund, so the firm repays the fund. Subscribers paid too much, so the firm refunds them. The firm pays because the error was its own.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="controls">
+    <h2>The eight controls in the pricing process</h2>
+    <p class="lede">Prices arrive from the vendor, the system checks them, analysts fix problems, Fund Accounting signs off the NAV, and a committee reviews pricing monthly. Each step has a control.</p>
+    <div class="fig">
+      <h3>Only one control could catch a price that doesn't move, and it was switched off</h3>
+      <div class="flow"><div class=''><b>C1 Completeness</b><small>Every holding has a price</small><br><span class='pill pass' style='margin-top:6px'>Worked</span></div><div class=''><b>C2 Tolerance</b><small>Flags daily moves over 2% (bonds) or 5% (shares)</small><br><span class='pill pass' style='margin-top:6px'>Worked</span></div><div class='bad'><b>C3 Stale-price check</b><small>Flags any price unchanged for 3+ days</small><br><span class='pill fail' style='margin-top:6px'>Failed</span></div><div class='mid'><b>C4 Four-eyes on overrides</b><small>A second person approves every manual price change</small><br><span class='pill warn' style='margin-top:6px'>Design gap</span></div><div class=''><b>C5 NAV sign-off</b><small>Review of the 10 biggest drivers of the day's NAV move</small><br><span class='pill pass' style='margin-top:6px'>Worked</span></div><div class='mid'><b>C6 Pricing committee</b><small>Monthly challenge of pricing judgements</small><br><span class='pill warn' style='margin-top:6px'>Design gap</span></div><div class='bad'><b>C7 Change control</b><small>System setting changes tested and approved</small><br><span class='pill fail' style='margin-top:6px'>Failed</span></div><div class=''><b>C8 Error policy</b><small>Escalate, correct and compensate</small><br><span class='pill pass' style='margin-top:6px'>Worked</span></div></div>
+      <div class="legend"><span><i class="k-pass"></i>Worked as designed</span><span><i class="k-warn"></i>Design gap</span><span><i class="k-fail"></i>Failed</span></div>
+    </div>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th></th><th>Control</th><th>Type</th><th>Assessment</th><th>What I found</th></tr></thead><tbody><tr><td><b>C1</b></td><td><b>Completeness</b><br><span class='muted'>Every holding has a price</span></td><td>Automated, preventive</td><td><span class='pill pass'>Design OK · Operated</span></td><td>Worked</td></tr><tr><td><b>C2</b></td><td><b>Tolerance</b><br><span class='muted'>Flags daily moves over 2% (bonds) or 5% (shares)</span></td><td>Automated, detective</td><td><span class='pill pass'>Design OK · Operated</span></td><td>Worked, but a frozen price never moves</td></tr><tr><td><b>C3</b></td><td><b>Stale-price check</b><br><span class='muted'>Flags any price unchanged for 3+ days</span></td><td>Automated, detective</td><td><span class='pill fail'>Design OK · Not operating</span></td><td>Switched off by a software upgrade on 14 March</td></tr><tr><td><b>C4</b></td><td><b>Four-eyes on overrides</b><br><span class='muted'>A second person approves every manual price change</span></td><td>System-enforced, preventive</td><td><span class='pill warn'>Design gap</span></td><td>'Urgent' route let senior analysts self-approve</td></tr><tr><td><b>C5</b></td><td><b>NAV sign-off</b><br><span class='muted'>Review of the 10 biggest drivers of the day's NAV move</span></td><td>Manual, detective</td><td><span class='pill pass'>Design OK · Operated</span></td><td>Worked, but not built for this risk</td></tr><tr><td><b>C6</b></td><td><b>Pricing committee</b><br><span class='muted'>Monthly challenge of pricing judgements</span></td><td>Manual, governance</td><td><span class='pill warn'>Design gap</span></td><td>Saw counts only; no challenge minuted</td></tr><tr><td><b>C7</b></td><td><b>Change control</b><br><span class='muted'>System setting changes tested and approved</span></td><td>IT general control, preventive</td><td><span class='pill fail'>Design gap · Not operating</span></td><td>Settings treated as business data, so out of scope</td></tr><tr><td><b>C8</b></td><td><b>Error policy</b><br><span class='muted'>Escalate, correct and compensate</span></td><td>Manual, corrective</td><td><span class='pill pass'>Design OK · Operated</span></td><td>Handled the error properly</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="tests">
+    <h2>How each control was tested</h2>
+    <p class="lede">A walkthrough of one real price exception, from vendor file to NAV sign-off, came first. It found the undocumented "urgent" self-approval route. Then each control was tested using the strongest method available.</p>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>Control</th><th>Method</th><th>Population tested</th><th>Result</th></tr></thead><tbody><tr><td><b>C3</b></td><td>Data analytics</td><td>All 352,800 bond prices, Jan to Aug</td><td><span class='pill fail'>1,946 stale prices. Exceptions raised: 412 before 14 March, 0 after</span></td></tr><tr><td><b>C7</b></td><td>Matched every setting change to an IT ticket</td><td>All 14 changes</td><td><span class='pill fail'>0 of 14 had a ticket</span></td></tr><tr><td><b>C4</b></td><td>Data analytics: preparer vs approver</td><td>All 1,240 overrides</td><td><span class='pill fail'>112 self-approved; 31 with no reason given</span></td></tr><tr><td><b>C4</b></td><td>Re-performance against evidence</td><td>Sample of 25 overrides</td><td><span class='pill fail'>4 prices not supported by the evidence</span></td></tr><tr><td><b>C5</b></td><td>Inspection of sign-off and top-10 review</td><td>Sample of 25 days</td><td><span class='pill pass'>All 25 completed on time</span></td></tr><tr><td><b>C6</b></td><td>Inspection of packs and minutes</td><td>All 8 meetings</td><td><span class='pill warn'>Counts only; 6 of 8 minutes record no challenge</span></td></tr><tr><td><b>C8</b></td><td>Walked the error through the policy</td><td>1 event</td><td><span class='pill pass'>Escalated, corrected and compensated</span></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="stale">
+    <h2>Stale-price analytics (C3)</h2>
+    <div class="grid2">
+      <div class="fig">
+        <h3>After 14 March the stale-price check raised no exceptions at all</h3>
+        <p class="cap">Stale-price exceptions raised by the system.</p>
+        <div id="c-exc"></div>
+        <p class="src">Full population: 352,800 bond prices, January to August. 1,946 prices were unchanged for 3 or more days.</p>
+      </div>
+      <div class="fig">
+        <h3>The committee was told "0 stale prices" and didn't ask why</h3>
+        <p class="cap">The monthly pack showed counts only. A count that drops from hundreds to zero is a signal, not good news.</p>
+        <div id="c-pvc"></div>
+        <p class="src">8 meetings inspected; 6 of 8 sets of minutes record no challenge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="overrides">
+    <h2>Manual price overrides (C4)</h2>
+    <div class="fig">
+      <h3>112 of 1,240 overrides were approved by the person who entered them</h3>
+      <p class="cap">All 1,240 manual price overrides, January to August, comparing preparer and approver user IDs.</p>
+      <div id="c-ovr"></div>
+      <p class="src">A sample of 25 overrides was also re-performed against the attached evidence: 4 prices were not supported.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sampling">
+    <h2>Why test everything instead of a sample</h2>
+    <div class="fig">
+      <h3>A 25-item sample would have had only a 13% chance of finding even one stale price</h3>
+      <p class="cap">Chance that a random sample of 25 contains at least one exception, by exception rate. The marker shows this case: 1,946 of 352,800 prices (0.55%).</p>
+      <div class="scroll"><svg id="c-samp" class="svgbox" viewBox="0 0 760 280" role="img" aria-label="Curve of detection probability against exception rate for a sample of 25"></svg></div>
+      <p class="src">Calculation: 1 − (1 − rate)²⁵. Sampling also can't find exceptions that were never logged, which is exactly what happened when C3 was switched off. Only full-population analytics finds those.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="design">
+    <h2>Design vs operating effectiveness</h2>
+    <p class="lede">Design asks: if people did this control perfectly, would it stop the risk? Operation asks: did they actually do it, every time? Design comes first, because a badly designed control fails however well it's performed.</p>
+    <div class="fig">
+      <div class="scroll"><table class="tbl"><thead><tr><th></th><th>Operated as designed</th><th>Did not operate</th></tr></thead><tbody>
+        <tr><th>Design adequate</th><td><span class="pill pass">C1, C2, C5, C8</span><br><span class="muted">C5 worked but wasn't built for this risk</span></td><td><span class="pill fail">C3</span><br><span class="muted">The right rule, switched off</span></td></tr>
+        <tr><th>Design gap</th><td><span class="pill warn">C4, C6</span><br><span class="muted">Self-approval loophole; counts-only committee pack</span></td><td><span class="pill fail">C7</span><br><span class="muted">Settings outside change control</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="sec" id="build">
+    <h2>How I built it</h2>
+    <ul>
+      <li><b>Dummy data in Python:</b> prices for 250 bonds over 173 business days, plus exception logs, overrides, configuration changes, IT tickets, NAV sign-offs, committee minutes and dealing records.</li>
+      <li><b>Tests in Python (pandas):</b> each control test run on the full population, with exception lists saved as working-paper evidence.</li>
+      <li><b>Tests rebuilt in Excel:</b> live formulas reproduce the same exception counts, so a reviewer can follow every step.</li>
+      <li><b>NAV maths:</b> overvaluation, materiality and compensation calculated from the dealing data.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer><div class="wrap">Fictional case study with dummy data. Personal learning project.</div></footer>
+<script src="../charts.js"></script>
+<script>
+{
+
+// price chart
+(() => {
+  const svg = document.getElementById("c-price"), W = 760, H = 300, m = {l: 44, r: 20, t: 16, b: 34};
+  const d0 = Date.UTC(2026,4,1), d1 = Date.UTC(2026,5,30), X = t => m.l + (t - d0) / (d1 - d0) * (W - m.l - m.r), Y = p => m.t + (100 - p) / 100 * (H - m.t - m.b);
+  const D = (mo, d) => Date.UTC(2026, mo - 1, d), drop = D(6,3), fix = D(6,23);
+  let g = "";
+  for (const p of [0,25,50,75,100]) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="currentColor" stroke-opacity=".12"/><text x="${m.l-8}" y="${Y(p)+4}" font-size="12" text-anchor="end">${p}</text>`;
+  for (const [mo, lab] of [[5,"May"],[6,"June"]]) g += `<text x="${X(D(mo,1))+4}" y="${H-10}" font-size="12">${lab}</text><line x1="${X(D(mo,1))}" x2="${X(D(mo,1))}" y1="${H-m.b}" y2="${H-m.b+6}" stroke="currentColor" stroke-opacity=".4"/>`;
+  g += `<rect x="${X(drop)}" y="${Y(92)}" width="${X(fix)-X(drop)}" height="${Y(41)-Y(92)}" fill="var(--c-fail)" fill-opacity=".14"/>`;
+  g += `<polyline fill="none" stroke="var(--c-pass)" stroke-width="3" points="${X(d0)},${Y(92)} ${X(drop)},${Y(92)} ${X(drop)},${Y(41)} ${X(d1)},${Y(41)}"/>`;
+  g += `<polyline fill="none" stroke="var(--c-fail)" stroke-width="2.5" stroke-dasharray="6 4" points="${X(d0)},${Y(92)} ${X(fix)},${Y(92)} ${X(fix)},${Y(41)} ${X(d1)},${Y(41)}"/>`;
+  g += `<text x="${m.l+8}" y="${Y(92)-10}" font-size="12.5" font-weight="600">Price used: 92 until 22 June (dashed)</text>`;
+  g += `<text x="${X(drop)-6}" y="${Y(41)+18}" font-size="12.5" text-anchor="end" font-weight="600">Fair price: 41 from 3 June (solid)</text>`;
+  g += `<text x="${(X(drop)+X(fix))/2}" y="${(Y(92)+Y(41))/2+4}" font-size="12.5" text-anchor="middle">£4.845m overvalued</text>`;
+  svg.innerHTML = g;
+})();
+hbars("c-val", [{label: "Value at 92 (used)", value: 8740000.0, text: "£8.740m", cls: "fail"}, {label: "Value at 41 (fair)", value: 3895000.0, text: "£3.895m", cls: "hi"}, {label: "Overvaluation", value: 4845000.0, text: "£4.845m", cls: "fail"}], {max: 9500000});
+hbars("c-mat", [{label: "Pricing error", value: 0.757, text: "0.76%", cls: "fail"}], {max: 1, ref: 0.5, refLabel: "Dashed line: 0.5% materiality threshold"});
+hbars("c-comp", [{label: "Redemptions", value: 22000000, text: "£22.0m → £167k owed to fund", cls: ""}, {label: "Subscriptions", value: 6000000, text: "£6.0m → £45k owed to subscribers", cls: ""}], {max: 24000000});
+hbars("c-exc", [{label: "1 Jan to 13 March", value: 412, text: "412", cls: "hi"}, {label: "14 March to 31 Aug", value: 0, text: "0", cls: "fail"}], {max: 450});
+document.getElementById("c-pvc").innerHTML = `<div class="flow"><div><b>Before 14 March</b><small>Pack: hundreds of stale prices a month</small></div><div class="bad"><b>After 14 March</b><small>Pack: 0 stale prices. Minutes: "Pack noted. No questions."</small></div></div>`;
+stack("c-ovr", [{label: "Independent approval", value: 1128, cls: "pass"}, {label: "Self-approved via 'urgent' route", value: 112, cls: "fail"}]);
+// sampling curve
+(() => {
+  const svg = document.getElementById("c-samp"), W = 760, H = 280, m = {l: 48, r: 20, t: 14, b: 40}, xmax = 10;
+  const X = r => m.l + r / xmax * (W - m.l - m.r), Y = p => m.t + (1 - p) * (H - m.t - m.b);
+  let g = "", pts = [];
+  for (let r = 0; r <= xmax + 1e-9; r += 0.1) pts.push(`${X(r)},${Y(1 - (1 - r / 100) ** 25)}`);
+  for (const p of [0, .25, .5, .75, 1]) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="currentColor" stroke-opacity=".12"/><text x="${m.l-8}" y="${Y(p)+4}" font-size="12" text-anchor="end">${p*100}%</text>`;
+  for (let r = 0; r <= xmax; r += 2) g += `<text x="${X(r)}" y="${H-m.b+18}" font-size="12" text-anchor="middle">${r}%</text>`;
+  g += `<text x="${(W+m.l)/2}" y="${H-4}" font-size="12" text-anchor="middle">Exception rate in the population</text>`;
+  g += `<polyline fill="none" stroke="var(--c-pass)" stroke-width="2.5" points="${pts.join(" ")}"/>`;
+  const rx = 0.5516, py = 0.1291;
+  g += `<line x1="${X(rx)}" x2="${X(rx)}" y1="${Y(0)}" y2="${Y(py)}" stroke="var(--c-fail)" stroke-dasharray="4 3"/><circle cx="${X(rx)}" cy="${Y(py)}" r="6" fill="var(--c-fail)" stroke="var(--bg)" stroke-width="2"/>`;
+  g += `<text x="${X(rx)+12}" y="${Y(py)+4}" font-size="12.5" font-weight="600">This case: 0.55% rate → ${Math.round(py*100)}% chance</text>`;
+  svg.innerHTML = g;
+})();
+
+}
+</script>
+<script src="../links.js"></script>
+</body>
+</html>

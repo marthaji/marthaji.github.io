@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIFIDPRU 8 disclosure review | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Martha Ji, CA</a>
+  <nav><a href="../index.html">Home</a><a href="../about.html">About me</a><a href="../projects.html" aria-current="page">Audit projects</a><a href="../field-notes.html">Field Notes</a><a href="../reading-list.html">Reading list</a><a href="../interviews.html">Interviews</a><a href="../rest-is-history.html">History</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p><a href="../projects.html">← All projects</a></p>
+  <p style="margin:0 0 6px;color:#d9ecee"><time datetime="2026-12-14">14 December 2026</time></p>
+  <h1>MIFIDPRU 8 disclosure review</h1>
+  <p>I re-performed and benchmarked the public MIFIDPRU 8 disclosures of eight UK investment firms: three firms in a group under review and five peers. Every figure was transcribed with its page reference, recalculated, and tested for completeness against the rules.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="figs"><div><b>122</b>arithmetic checks re-performed</div><div><b>10</b>exceptions, at four of five peers</div><div><b>0</b>exceptions in Halverton's disclosures</div><div><b>19</b>findings rated and reported</div></div>
+
+  <p><a class="btn main" href="#" data-link="mifidpru_repo">View code on GitHub</a><a class="btn" href="#" data-link="mifidpru_tableau">Tableau dashboard</a><a class="btn" href="#" data-link="mifidpru_report">Audit report</a></p>
+
+  <nav class="toc" aria-label="Sections"><a href="#scope">Scope</a><a href="#approach">Approach</a><a href="#capital">Capital adequacy</a><a href="#recon">Re-performance</a><a href="#exceptions">Exceptions</a><a href="#complete">Completeness</a><a href="#pay">Remuneration</a><a href="#findings">Findings</a><a href="#limits">Limitations</a></nav>
+
+  <section class="sec" id="scope">
+    <h2>Scope</h2>
+    <p class="lede">Eight UK investment firms' public MIFIDPRU 8 disclosures for financial years ending in 2025. The group under review, "Halverton", has three UK firms; five peers are used as benchmarks. All names are fictional. The figures are from real public disclosures.</p>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Firm</th><th>Role</th><th>Classification</th><th>Year end</th><th>Reporting currency</th></tr></thead><tbody><tr><td><b>Halverton Capital Limited</b></td><td>Group under review</td><td>Large non-SNI</td><td>31 Dec 2025</td><td>GBP</td></tr><tr><td><b>Halverton Fund Management Limited</b></td><td>Group under review</td><td>Non-SNI</td><td>31 Dec 2025</td><td>GBP</td></tr><tr><td><b>Halverton Private Credit Limited</b></td><td>Group under review</td><td>Non-SNI</td><td>31 Dec 2025</td><td>GBP</td></tr><tr><td>Alpha Asset Management International Ltd</td><td>Peer</td><td>Non-SNI</td><td>31 Dec 2025</td><td>USD</td></tr><tr><td>Beta Asset Management Ltd</td><td>Peer</td><td>Non-SNI</td><td>30 Sep 2025</td><td>USD</td></tr><tr><td>Gamma Asset Management International</td><td>Peer</td><td>Non-SNI</td><td>31 Dec 2025</td><td>USD</td></tr><tr><td>Delta Investments Europe Ltd</td><td>Peer</td><td>Non-SNI</td><td>31 Dec 2025</td><td>GBP</td></tr><tr><td>Epsilon International Ltd</td><td>Peer</td><td>Non-SNI</td><td>31 Dec 2025</td><td>GBP</td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" id="approach">
+    <h2>Approach</h2>
+    <p class="lede">Each disclosure was treated like a set of financial statements: transcribe it, re-perform the arithmetic, then compare it with the rules and with peers.</p>
+    <div class="flow">
+      <div><b>1. Obtain</b><small>Latest MIFIDPRU 8 disclosure for each firm, with retrieval date</small></div>
+      <div><b>2. Transcribe</b><small>Every figure keyed into Python with its page reference</small></div>
+      <div><b>3. Re-perform</b><small>122 arithmetic checks across own funds, requirements, balance sheet and pay tables</small></div>
+      <div><b>4. Benchmark</b><small>Coverage, K-factors and pay structure compared across all eight firms</small></div>
+      <div><b>5. Completeness</b><small>11-item checklist mapped to MIFIDPRU 8 rules</small></div>
+      <div><b>6. Report</b><small>19 findings rated High to Observation, with recommendations</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="capital">
+    <h2>Capital adequacy</h2>
+    <p class="lede">Under MIFIDPRU 4, a firm's own funds requirement is the highest of its permanent minimum requirement (PMR), fixed overheads requirement (FOR) and K-factor requirement (KFR). Coverage is own funds divided by that requirement.</p>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Every firm holds more than its requirement; Halverton Capital has the most headroom</h3>
+        <p class="cap">Own funds as a multiple of the own funds requirement. The dashed line is the regulatory minimum of 1.0x.</p>
+        <div id="c-cov"></div>
+        <p class="src">Source: own funds (OF1) and own funds requirement tables, each firm's 2025 disclosure. Teal = Halverton firms.</p>
+      </div>
+      <div class="fig">
+        <h3>Fixed overheads set the requirement for all eight firms, but Halverton Capital's K-factors are close behind</h3>
+        <p class="cap">K-factor requirement as a percentage of the fixed overheads requirement. Above 100% the K-factors would become the binding requirement.</p>
+        <div id="c-kfr"></div>
+        <p class="src">Source: own funds requirement tables. Halverton Capital's KFR is £16.6m against a FOR of £20.2m.</p>
+      </div>
+    </div>
+    <div class="callout bad"><b>Tier 2 maturity (F09).</b> Halverton Capital's three subordinated loans recognised as Tier 2 (£16.1m) mature between January 2026 and January 2027. Without replacement, own funds would fall to CET1 of £136.8m. That is still 6.8 times the £20.2m requirement, but the disclosure does not discuss refinancing.</div>
+  </section>
+
+  <section class="sec" id="recon">
+    <h2>Re-performance of the disclosure tables</h2>
+    <p class="lede">Every total, sub-total and cross-reference was recalculated from its components. Differences up to £1k ($1k) for capital and £0.02m for pay were treated as rounding.</p>
+    <div class="fig">
+      <h3>96 of 122 checks agree; 10 are exceptions</h3>
+      <p class="cap">Outcome of all 122 arithmetic checks across the eight disclosures.</p>
+      <div id="c-all"></div>
+    </div>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Halverton's three disclosures have no exceptions; four of the five peers do</h3>
+        <p class="cap">Check outcomes by firm.</p>
+        <div id="c-firm"></div>
+      </div>
+      <div class="fig">
+        <h3>Exceptions cluster in own funds and the balance sheet reconciliation</h3>
+        <p class="cap">Check outcomes by area of the disclosure.</p>
+        <div id="c-area"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="exceptions">
+    <h2>The 10 exceptions</h2>
+    <p class="lede">Each exception is a figure that does not equal the sum of its components, or two figures that should match but don't. Differences are shown as reported minus recalculated.</p>
+    <div class="fig">
+      <div class="scroll"><table class="tbl"><thead><tr><th>Firm</th><th>Area</th><th>Check</th><th>Recalculated</th><th>Reported</th><th>Difference</th></tr></thead><tbody><tr><td>Alpha</td><td>Balance sheet (OF2)</td><td>Asset lines add up to total assets</td><td class='n'>$377,413k</td><td class='n'>$377,410k</td><td class='n'>−$3k</td></tr><tr><td>Beta</td><td>Own funds (OF1)</td><td>CET1 + AT1 = Tier 1</td><td class='n'>$25,554k</td><td class='n'>$25,511k</td><td class='n'>−$43k</td></tr><tr><td>Beta</td><td>Own funds (OF1)</td><td>Tier 1 + Tier 2 = own funds</td><td class='n'>$36,461k</td><td class='n'>$36,504k</td><td class='n'>$43k</td></tr><tr><td>Gamma</td><td>Own funds (OF1)</td><td>Tier 1 + Tier 2 = own funds</td><td class='n'>$627,967k</td><td class='n'>$627,697k</td><td class='n'>−$270k</td></tr><tr><td>Epsilon</td><td>Own funds (OF1)</td><td>CET1 line items add up to CET1</td><td class='n'>£434,302k</td><td class='n'>£402,329k</td><td class='n'>−£31,973k</td></tr><tr><td>Epsilon</td><td>Own funds requirement</td><td>Stated OFR = highest of PMR, FOR and KFR</td><td class='n'>£146,377k</td><td class='n'>£151,326k</td><td class='n'>£4,949k</td></tr><tr><td>Epsilon</td><td>Balance sheet (OF2)</td><td>Total assets - total liabilities = stated equity</td><td class='n'>£504,892k</td><td class='n'>£840,682k</td><td class='n'>£335,790k</td></tr><tr><td>Epsilon</td><td>Balance sheet (OF2)</td><td>Equity lines add up to stated equity</td><td class='n'>£504,892k</td><td class='n'>£840,682k</td><td class='n'>£335,790k</td></tr><tr><td>Alpha</td><td>Balance sheet (OF2)</td><td>Current asset lines add up to current assets sub-total</td><td class='n'>$324,373k</td><td class='n'>$324,370k</td><td class='n'>−$3k</td></tr><tr><td>Beta</td><td>Own funds threshold</td><td>Own funds in OFTR table = own funds in OF1</td><td class='n'>$36,504k</td><td class='n'>$33,846k</td><td class='n'>−$2,658k</td></tr></tbody></table></div>
+      <p class="src">Alpha, Beta and Gamma report in US dollars; the others in sterling. All amounts in thousands.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="complete">
+    <h2>Completeness against MIFIDPRU 8</h2>
+    <p class="lede">Each disclosure was checked for 11 required items. Y = disclosed in full, P = partly, N = not found.</p>
+    <div class="fig">
+      <h3>Most firms disclose almost everything; Beta's disclosure is the least complete</h3>
+      <div class="scroll"><table class="heat"><thead><tr><th></th><th>H. Capital</th><th>H. Fund Mgmt</th><th>H. Private Credit</th><th>Alpha</th><th>Beta</th><th>Gamma</th><th>Delta</th><th>Epsilon</th></tr></thead><tbody><tr><td>Risk management objectives and policies (own funds, concentration, liquidity)</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='P' title='Beta: Partly'>P</td><td class='Y' title='Gamma: Yes'>Y</td><td class='Y' title='Delta: Yes'>Y</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td>OF1 composition of own funds</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='Y' title='Beta: Yes'>Y</td><td class='Y' title='Gamma: Yes'>Y</td><td class='Y' title='Delta: Yes'>Y</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td>OF2 reconciliation to audited balance sheet</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='Y' title='Beta: Yes'>Y</td><td class='Y' title='Gamma: Yes'>Y</td><td class='Y' title='Delta: Yes'>Y</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td>OF3 main features of own funds instruments</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='N' title='Beta: No'>N</td><td class='Y' title='Gamma: Yes'>Y</td><td class='P' title='Delta: Partly'>P</td><td class='P' title='Epsilon: Partly'>P</td></tr><tr><td>K-factor requirement shown by category</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='Y' title='Beta: Yes'>Y</td><td class='Y' title='Gamma: Yes'>Y</td><td class='Y' title='Delta: Yes'>Y</td><td class='P' title='Epsilon: Partly'>P</td></tr><tr><td>Fixed overheads requirement</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='Y' title='Beta: Yes'>Y</td><td class='Y' title='Gamma: Yes'>Y</td><td class='Y' title='Delta: Yes'>Y</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td>Total own funds requirement stated</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='P' title='Beta: Partly'>P</td><td class='P' title='Gamma: Partly'>P</td><td class='Y' title='Delta: Yes'>Y</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td>Approach to assessing adequacy of own funds (ICARA)</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='Y' title='Beta: Yes'>Y</td><td class='Y' title='Gamma: Yes'>Y</td><td class='Y' title='Delta: Yes'>Y</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td>Number of material risk takers</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='Y' title='Beta: Yes'>Y</td><td class='Y' title='Gamma: Yes'>Y</td><td class='Y' title='Delta: Yes'>Y</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td>Remuneration split: senior management, other MRTs, other staff</td><td class='Y' title='Halverton Capital: Yes'>Y</td><td class='Y' title='Halverton Fund Mgmt: Yes'>Y</td><td class='P' title='Halverton Private Credit: Partly'>P</td><td class='Y' title='Alpha: Yes'>Y</td><td class='N' title='Beta: No'>N</td><td class='Y' title='Gamma: Yes'>Y</td><td class='P' title='Delta: Partly'>P</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td>Guaranteed variable pay and severance disclosed</td><td class='P' title='Halverton Capital: Partly'>P</td><td class='P' title='Halverton Fund Mgmt: Partly'>P</td><td class='Y' title='Halverton Private Credit: Yes'>Y</td><td class='Y' title='Alpha: Yes'>Y</td><td class='N' title='Beta: No'>N</td><td class='Y' title='Gamma: Yes'>Y</td><td class='Y' title='Delta: Yes'>Y</td><td class='Y' title='Epsilon: Yes'>Y</td></tr><tr><td><b>Score (out of 11)</b></td><td><b>10.5</b></td><td><b>10.5</b></td><td><b>10.5</b></td><td><b>11</b></td><td><b>7</b></td><td><b>10.5</b></td><td><b>10</b></td><td><b>10</b></td></tr></tbody></table></div>
+      <div class="legend"><span><i class="k-pass"></i>Y: disclosed (1 point)</span><span><i class="k-warn"></i>P: partly (0.5)</span><span><i class="k-fail"></i>N: not found (0)</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="pay">
+    <h2>Remuneration of material risk takers</h2>
+    <p class="lede">MIFIDPRU 8.6 requires firms to disclose fixed and variable pay for material risk takers (MRTs). A higher ratio means more of their pay depends on performance.</p>
+    <div class="fig">
+      <h3>Halverton's MRTs earn about 1.4 to 1.6 times their fixed pay as variable pay, at the lower end of the peer group</h3>
+      <p class="cap">Variable pay divided by fixed pay for material risk takers, 2025.</p>
+      <div id="c-pay"></div>
+      <p class="src">Source: remuneration tables. The ratio is unaffected by currency.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="findings">
+    <h2>Findings</h2>
+    <p class="lede">19 findings, rated by their effect on the accuracy and usefulness of the disclosure.</p>
+    <div class="fig"><div id="c-rate"></div></div>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>ID</th><th>Rating</th><th>Firm</th><th>Finding</th></tr></thead><tbody><tr><td>F01</td><td><span class='pill High'>High</span></td><td>Beta</td><td><b>Own funds differ between two tables</b><br><span class='muted'>Own funds are $36,504k in the composition table (OF1) but $33,846k in the own funds threshold table, a $2,658k gap. The stated surplus of $13,764k uses the lower figure.</span></td></tr><tr><td>F02</td><td><span class='pill High'>High</span></td><td>Epsilon</td><td><b>Composition table does not add up to own funds</b><br><span class='muted'>OF1 line items add up to £434,302k against own funds of £402,329k. The £31,973k difference equals the revaluation reserve, which appears in the balance sheet reconciliation but not in OF1.</span></td></tr><tr><td>F03</td><td><span class='pill High'>High</span></td><td>Epsilon</td><td><b>Stated own funds requirement does not match its components</b><br><span class='muted'>OFR is stated as £151,326k, 'higher of KFR, FOR and PMR', but the highest component shown is the FOR of £146,377k (difference £4,949k).</span></td></tr><tr><td>F04</td><td><span class='pill Medium'>Medium</span></td><td>Epsilon</td><td><b>Total shareholders' equity shown as total assets</b><br><span class='muted'>OF2 shows total shareholders' equity of £840,682k, the same as total assets. Assets less liabilities, and the equity lines, both give £504,892k.</span></td></tr><tr><td>F05</td><td><span class='pill Medium'>Medium</span></td><td>Gamma</td><td><b>Own funds line appears to transpose digits</b><br><span class='muted'>Own funds are shown as $627,697k while Tier 1 and CET1 are $627,967k. The CET1 line items add up to $627,967k, so the own funds line looks like a typing error.</span></td></tr><tr><td>F06</td><td><span class='pill Medium'>Medium</span></td><td>Halverton Fund Mgmt</td><td><b>Narrative contradicts the own funds table</b><br><span class='muted'>Section 6.3 says 'There were no CET1 deductions', but OF1 shows a deduction of £(407)k.</span></td></tr><tr><td>F07</td><td><span class='pill Medium'>Medium</span></td><td>Beta</td><td><b>Tier 1 excludes additional tier 1, and reserves are classed as AT1</b><br><span class='muted'>Tier 1 is shown as $25,511k (CET1 only) although AT1 of $43k is reported; own funds still total $36,504k. The $43k AT1 is described as 'other reserves', which would normally sit in CET1.</span></td></tr><tr><td>F08</td><td><span class='pill Medium'>Medium</span></td><td>Beta</td><td><b>Remuneration disclosure less detailed than peers</b><br><span class='muted'>Only an aggregate MRT figure is given ($14.3m: $4.0m fixed, $10.3m variable). No split between senior management, other MRTs and other staff, and no guaranteed or severance figures were found.</span></td></tr><tr><td>F09</td><td><span class='pill Medium'>Medium</span></td><td>Halverton Capital</td><td><b>All Tier 2 capital matures within 13 months of the reference date</b><br><span class='muted'>The three subordinated loans recognised as Tier 2 (£16,073k) mature on 31 Jan 2026, 19 Jan 2027 and 31 Jan 2027. Without replacement, own funds fall to CET1 of £136,751k, still 6.8 times the £20,245k requirement. The disclosure does not discuss refinancing.</span></td></tr><tr><td>F10</td><td><span class='pill Low'>Low</span></td><td>Delta</td><td><b>K-factor description inconsistent with the table, and OFR defined two ways</b><br><span class='muted'>Page 2 says K-AUM and K-COH apply, but the table shows K-COH of 0 and K-DTF of £37k. Page 2 defines the OFR as the highest of PMR, FOR and KFR; page 8 says 'the higher of the PMR and FOR'.</span></td></tr><tr><td>F11</td><td><span class='pill Low'>Low</span></td><td>Alpha</td><td><b>Senior manager total remuneration misprinted</b><br><span class='muted'>Printed as '£29,016,3308.42'. Fixed plus variable gives £29,016,308.42.</span></td></tr><tr><td>F12</td><td><span class='pill Low'>Low</span></td><td>Epsilon</td><td><b>Out-of-date wording carried forward</b><br><span class='muted'>KFR is described as 'based on data as of 31 December 2025, being the first reporting date under IFPR'. IFPR started on 1 January 2022.</span></td></tr><tr><td>F13</td><td><span class='pill Low'>Low</span></td><td>Halverton Capital</td><td><b>Section numbers and cross-references do not match</b><br><span class='muted'>The contents page numbers sections differently from the body. Cross-references point to 'section 7.7' for MRTs (6.7 in the body) and 'Section 4.3' for the three lines model (3.3 in the body).</span></td></tr><tr><td>F14</td><td><span class='pill Low'>Low</span></td><td>Halverton Fund Mgmt</td><td><b>Template errors in the document</b><br><span class='muted'>Contents page shows 'Error! Bookmark not defined.'. The notes say senior management and other MRT pay is aggregated under an exemption, but the table shows them separately. K-factor label reads 'K-DFT' (also in HPC).</span></td></tr><tr><td>F15</td><td><span class='pill Low'>Low</span></td><td>Halverton Private Credit</td><td><b>Governing body and diversity disclosures less complete</b><br><span class='muted'>The membership table is titled 'Management Committee' while the rest of the document refers to the Board. The diversity section describes the policy but gives no objectives, targets or progress.</span></td></tr><tr><td>F16</td><td><span class='pill Low'>Low</span></td><td>Alpha</td><td><b>Out-of-date header on the cover page</b><br><span class='muted'>The cover page carries the header 'ALPHA COMPLIANCE MANUAL | SEP 2023' on a disclosure for the year ended 31 December 2025.</span></td></tr><tr><td>F19</td><td><span class='pill Low'>Low</span></td><td>Alpha</td><td><b>Current assets sub-total differs from its lines by $3k</b><br><span class='muted'>Trade and other receivables ($285,985k) and cash ($38,388k) add up to $324,373k; the sub-total is shown as $324,370k, and total assets of $377,410k use the sub-total.</span></td></tr><tr><td>F17</td><td><span class='pill Low'>Low</span></td><td>Halverton Capital</td><td><b>Small rounding differences in remuneration tables</b><br><span class='muted'>Category totals differ from the 'Total' column by up to £0.02m (variable pay: categories add up to £35.03m vs £35.01m shown). The same pattern appears in HFML.</span></td></tr><tr><td>F18</td><td><span class='pill Observation'>Observation</span></td><td>Halverton (all)</td><td><b>Diversity policies set no targets</b><br><span class='muted'>All three Halverton disclosures say diversity is considered in appointments but no specific targets have been set.</span></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="limits">
+    <h2>Limitations</h2>
+    <ul>
+      <li>The work uses published disclosures only. Figures were not compared with filings at Companies House or regulatory returns.</li>
+      <li>Three firms report in US dollars, so ratios are comparable across firms but absolute amounts are not.</li>
+      <li>The completeness scores and finding ratings are my own judgement.</li>
+      <li>This is a learning exercise, not an audit of any firm.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer><div class="wrap">Firm names are fictional. Figures come from real public disclosures. Personal learning project, not an audit of any firm.</div></footer>
+<script src="../charts.js"></script>
+<script>
+{
+
+hbars("c-cov", [{"label": "Halverton Capital", "value": 7.55, "text": "7.5x", "cls": "hi", "tip": "Halverton Capital: own funds 152,823k vs requirement 20,245k GBP (binding: FOR) = 7.55x"}, {"label": "Beta", "value": 5.52, "text": "5.5x", "cls": "", "tip": "Beta: own funds 36,504k vs requirement 6,611k USD (binding: FOR) = 5.52x"}, {"label": "Gamma", "value": 4.78, "text": "4.8x", "cls": "", "tip": "Gamma: own funds 627,697k vs requirement 131,226k USD (binding: FOR) = 4.78x"}, {"label": "Halverton Private Credit", "value": 4.7, "text": "4.7x", "cls": "hi", "tip": "Halverton Private Credit: own funds 13,272k vs requirement 2,824k GBP (binding: FOR) = 4.70x"}, {"label": "Epsilon", "value": 2.75, "text": "2.7x", "cls": "", "tip": "Epsilon: own funds 402,329k vs requirement 146,377k GBP (binding: FOR) = 2.75x"}, {"label": "Alpha", "value": 2.52, "text": "2.5x", "cls": "", "tip": "Alpha: own funds 122,128k vs requirement 48,513k USD (binding: FOR) = 2.52x"}, {"label": "Delta", "value": 1.89, "text": "1.9x", "cls": "", "tip": "Delta: own funds 13,727k vs requirement 7,271k GBP (binding: FOR) = 1.89x"}, {"label": "Halverton Fund Mgmt", "value": 1.82, "text": "1.8x", "cls": "hi", "tip": "Halverton Fund Mgmt: own funds 19,198k vs requirement 10,544k GBP (binding: FOR) = 1.82x"}], {max: 8.3, ref: 1, refLabel: "Dashed line: 1.0x minimum"});
+hbars("c-kfr", [{"label": "Halverton Capital", "value": 82.0, "text": "82%", "cls": "hi", "tip": "Halverton Capital: K-factor requirement 16,611k vs fixed overheads requirement 20,245k GBP"}, {"label": "Beta", "value": 79.1, "text": "79%", "cls": "", "tip": "Beta: K-factor requirement 5,231k vs fixed overheads requirement 6,611k USD"}, {"label": "Gamma", "value": 78.2, "text": "78%", "cls": "", "tip": "Gamma: K-factor requirement 102,587k vs fixed overheads requirement 131,226k USD"}, {"label": "Alpha", "value": 72.4, "text": "72%", "cls": "", "tip": "Alpha: K-factor requirement 35,112k vs fixed overheads requirement 48,513k USD"}, {"label": "Epsilon", "value": 37.5, "text": "38%", "cls": "", "tip": "Epsilon: K-factor requirement 54,964k vs fixed overheads requirement 146,377k GBP"}, {"label": "Delta", "value": 25.7, "text": "26%", "cls": "", "tip": "Delta: K-factor requirement 1,868k vs fixed overheads requirement 7,271k GBP"}, {"label": "Halverton Private Credit", "value": 20.9, "text": "21%", "cls": "hi", "tip": "Halverton Private Credit: K-factor requirement 591k vs fixed overheads requirement 2,824k GBP"}, {"label": "Halverton Fund Mgmt", "value": 4.3, "text": "4%", "cls": "hi", "tip": "Halverton Fund Mgmt: K-factor requirement 449k vs fixed overheads requirement 10,544k GBP"}], {max: 100, ref: 100, refLabel: "Dashed line: 100%, where K-factors would set the requirement"});
+stack("c-all", [{"label": "Agrees", "value": 96, "cls": "pass"}, {"label": "Rounding difference", "value": 12, "cls": "warn"}, {"label": "Exception", "value": 10, "cls": "fail"}, {"label": "Not testable", "value": 4, "cls": "neutral"}]);
+const rowStacks = (id, rows) => {
+  const el = document.getElementById(id);
+  el.innerHTML = `<div class="bars">${rows.map(r => {
+    const t = r.parts.reduce((s, p) => s + p[1], 0);
+    return `<div class="bar" title="${esc(r.label)}: ${r.parts.filter(p => p[1]).map(p => p[0] + " " + p[1]).join(", ")}"><span class="lab">${esc(r.label)}</span>
+      <span class="stack" style="height:20px">${r.parts.filter(p => p[1]).map(p => `<span class="k-${p[2]}" style="flex:${p[1]}">${p[1] / t > .12 ? p[1] : ""}</span>`).join("")}</span><span class="val">${t}</span></div>`;
+  }).join("")}</div><div class="legend"><span><i class="k-pass"></i>Agrees</span><span><i class="k-warn"></i>Rounding</span><span><i class="k-fail"></i>Exception</span><span><i class="k-neutral"></i>Not testable</span></div>`;
+};
+rowStacks("c-firm", [{"label": "Halverton Capital", "parts": [["Agrees", 12, "pass"], ["Rounding difference", 5, "warn"], ["Exception", 0, "fail"], ["Not testable", 0, "neutral"]]}, {"label": "Halverton Fund Mgmt", "parts": [["Agrees", 12, "pass"], ["Rounding difference", 4, "warn"], ["Exception", 0, "fail"], ["Not testable", 0, "neutral"]]}, {"label": "Halverton Private Credit", "parts": [["Agrees", 14, "pass"], ["Rounding difference", 1, "warn"], ["Exception", 0, "fail"], ["Not testable", 0, "neutral"]]}, {"label": "Alpha", "parts": [["Agrees", 13, "pass"], ["Rounding difference", 0, "warn"], ["Exception", 2, "fail"], ["Not testable", 1, "neutral"]]}, {"label": "Beta", "parts": [["Agrees", 9, "pass"], ["Rounding difference", 0, "warn"], ["Exception", 3, "fail"], ["Not testable", 1, "neutral"]]}, {"label": "Gamma", "parts": [["Agrees", 15, "pass"], ["Rounding difference", 0, "warn"], ["Exception", 1, "fail"], ["Not testable", 1, "neutral"]]}, {"label": "Delta", "parts": [["Agrees", 12, "pass"], ["Rounding difference", 0, "warn"], ["Exception", 0, "fail"], ["Not testable", 0, "neutral"]]}, {"label": "Epsilon", "parts": [["Agrees", 9, "pass"], ["Rounding difference", 2, "warn"], ["Exception", 4, "fail"], ["Not testable", 1, "neutral"]]}]);
+rowStacks("c-area", [{"label": "Balance sheet (OF2)", "parts": [["Agrees", 29, "pass"], ["Rounding difference", 0, "warn"], ["Exception", 4, "fail"], ["Not testable", 0, "neutral"]]}, {"label": "Own funds (OF1)", "parts": [["Agrees", 21, "pass"], ["Rounding difference", 2, "warn"], ["Exception", 4, "fail"], ["Not testable", 0, "neutral"]]}, {"label": "Own funds requirement", "parts": [["Agrees", 14, "pass"], ["Rounding difference", 0, "warn"], ["Exception", 1, "fail"], ["Not testable", 2, "neutral"]]}, {"label": "Own funds threshold", "parts": [["Agrees", 2, "pass"], ["Rounding difference", 0, "warn"], ["Exception", 1, "fail"], ["Not testable", 0, "neutral"]]}, {"label": "Remuneration", "parts": [["Agrees", 30, "pass"], ["Rounding difference", 10, "warn"], ["Exception", 0, "fail"], ["Not testable", 2, "neutral"]]}]);
+hbars("c-pay", [{"label": "Alpha", "value": 5.37, "text": "5.4x", "cls": "", "tip": "Alpha: MRT variable 24.5m vs fixed 4.6m (GBP), 30 MRTs"}, {"label": "Beta", "value": 2.58, "text": "2.6x", "cls": "", "tip": "Beta: MRT variable 10.3m vs fixed 4.0m (USD), 13 MRTs"}, {"label": "Delta", "value": 2.34, "text": "2.3x", "cls": "", "tip": "Delta: MRT variable 8.2m vs fixed 3.5m (GBP), 16 MRTs"}, {"label": "Epsilon", "value": 2.11, "text": "2.1x", "cls": "", "tip": "Epsilon: MRT variable 20.4m vs fixed 9.7m (GBP), 24 MRTs"}, {"label": "Gamma", "value": 1.89, "text": "1.9x", "cls": "", "tip": "Gamma: MRT variable 100.6m vs fixed 53.1m (USD), 71 MRTs"}, {"label": "Halverton Private Credit", "value": 1.63, "text": "1.6x", "cls": "hi", "tip": "Halverton Private Credit: MRT variable 2.5m vs fixed 1.6m (GBP), 8 MRTs"}, {"label": "Halverton Fund Mgmt", "value": 1.58, "text": "1.6x", "cls": "hi", "tip": "Halverton Fund Mgmt: MRT variable 3.9m vs fixed 2.5m (GBP), 10 MRTs"}, {"label": "Halverton Capital", "value": 1.43, "text": "1.4x", "cls": "hi", "tip": "Halverton Capital: MRT variable 7.0m vs fixed 4.9m (GBP), 19 MRTs"}], {max: 6});
+stack("c-rate", [{"label": "High", "value": 3, "cls": "fail"}, {"label": "Medium", "value": 6, "cls": "warn"}, {"label": "Low", "value": 9, "cls": "pass"}, {"label": "Observation", "value": 1, "cls": "neutral"}]);
+
+}
+</script>
+<script src="../links.js"></script>
+</body>
+</html>

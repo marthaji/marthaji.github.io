@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Notes | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Martha Ji, CA</a>
+  <nav><a href="index.html">Home</a><a href="about.html">About me</a><a href="projects.html">Audit projects</a><a href="field-notes.html" aria-current="page">Field Notes</a><a href="reading-list.html">Reading list</a><a href="interviews.html">Interviews</a><a href="rest-is-history.html">History</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Field Notes</h1>
+  <p>Notes on the craft of audit, the tools I use, lessons from the field and the move into internal audit. Filter by section, or search.</p>
+  <p style="margin-top:12px"><a href="#" data-link="notes_repo">Ledgers, judgement and the human side of audit: my notes on GitHub →</a></p>
+  <p data-needs="medium" style="margin-top:6px"><a href="#" data-link="medium">Longer articles on Medium →</a></p>
+</div></section>
+
+<main class="wrap">
+  <label for="q" class="muted" style="display:block;font-size:14px;margin-bottom:6px">Search notes</label>
+  <input id="q" type="search" placeholder="e.g. Python" style="font:inherit;font-size:16px;width:min(100%,360px);padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);margin-bottom:16px">
+  <div class="filters" id="filters"></div>
+  <div class="cards" id="list"></div>
+  <p class="muted" id="none" hidden>No notes match.</p>
+</main>
+
+<footer><div class="wrap">Views are my own.</div></footer>
+
+<script>
+{
+  // TO ADD A POST: copy field-notes/post-template.html, write it, then add one line here (newest first).
+  const posts = [
+    { title: "25 and 25: my frozen meat stock count", date: "2026-12-14", url: "field-notes/stock-count-frozen-meat.html",
+      tags: ["Field Notes"], summary: "Borrowed boots three sizes too big, a factory smell that followed me home, and fifty counts in a freezer: what a stock count taught me about existence, completeness and good socks." },
+  ];
+
+  const list = document.getElementById('list'), bar = document.getElementById('filters'),
+        q = document.getElementById('q'), none = document.getElementById('none');
+  let tag = 'All';
+  const render = () => {
+    const term = q.value.trim().toLowerCase();
+    list.replaceChildren();
+    const shown = posts.filter(p => (tag === 'All' || p.tags.includes(tag)) &&
+      (!term || (p.title + ' ' + p.summary + ' ' + p.tags.join(' ')).toLowerCase().includes(term)));
+    for (const p of shown) {
+      const card = document.createElement('div'); card.className = 'card'; card.style.gridTemplateColumns = '1fr';
+      const h = document.createElement('h2'); const a = document.createElement('a');
+      a.href = p.url; a.textContent = p.title; h.append(a);
+      const meta = document.createElement('p'); meta.className = 'muted'; meta.style.margin = '0';
+      meta.textContent = new Date(p.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      const s = document.createElement('p'); s.textContent = p.summary;
+      const t = document.createElement('div'); t.className = 'tags';
+      for (const x of p.tags) { const sp = document.createElement('span'); sp.textContent = x; t.append(sp); }
+      card.append(h, meta, s, t); list.append(card);
+    }
+    none.hidden = shown.length > 0;
+    for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.tag === tag);
+  };
+  for (const t of ['All', 'The Craft', 'The Toolkit', 'Field Notes', 'The Journey']) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.tag = t;
+    b.addEventListener('click', () => { tag = t; render(); }); bar.append(b);
+  }
+  q.addEventListener('input', render);
+  render();
+}
+</script>
+<script src="links.js"></script>
+</body>
+</html>

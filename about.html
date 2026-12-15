@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About me | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Martha Ji, CA</a>
+  <nav><a href="index.html">Home</a><a href="about.html" aria-current="page">About me</a><a href="projects.html">Audit projects</a><a href="field-notes.html">Field Notes</a><a href="reading-list.html">Reading list</a><a href="interviews.html">Interviews</a><a href="rest-is-history.html">History</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>About me</h1>
+  <p>Chartered accountant (ICAS) moving into internal audit in asset management.</p>
+</div></section>
+
+<style>
+.about-top{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start}
+.about-top img{width:100%;border-radius:6px}
+@media(max-width:640px){.about-top{grid-template-columns:1fr}.about-top img{max-width:260px}}
+</style>
+<main class="wrap">
+  <div class="about-top">
+  <img src="assets/martha-portrait.jpg" alt="Martha Ji" width="640" height="842">
+  <div>
+  <div class="figs" style="margin-top:0">
+    <div><b>ICAS CA</b>Chartered accountant</div>
+    <div><b>6.5 years</b>Audit at EY</div>
+    <div><b>Since 2026</b>Python and data analytics</div>
+  </div>
+
+  <p>Click a heading to open it.</p>
+
+  <details open>
+    <summary>Experience</summary>
+    <p>I spent 6.5 years in audit at EY across manufacturing, technology, consumer, pharmaceutical and professional services clients. My work included:</p>
+    <ul>
+      <li>SOX and J-SOX testing</li>
+      <li>revenue, receivables and cash testing</li>
+      <li>client account balances and reconciliations</li>
+      <li>rebates, payroll, accruals, payables and journal entry testing</li>
+      <li>FX and pension assets</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Education</summary>
+    <ul>
+      <li>Chartered Accountant, ICAS</li>
+      <li>MSc International Relations, London School of Economics</li>
+      <li>Master of Laws, Peking University</li>
+      <li>Bachelor of Laws, Peking University</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>What I'm good at</summary>
+    <ul>
+      <li>Walkthrough procedures</li>
+      <li>Risk assessment</li>
+      <li>Control testing</li>
+      <li>Professional judgement</li>
+      <li>Clear, complete audit documentation</li>
+      <li>Re-performing and reconciling figures, now with Python and Excel</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>What I'm learning</summary>
+    <p>Since summer 2026 I've been learning Python (pandas, Jupyter), advanced Excel and Tableau. I've also been studying asset management regulation, including MIFIDPRU, ICARA, the UK Stewardship Code and the FCA's anti-greenwashing rule.</p>
+  </details>
+
+  <details>
+    <summary>What I'm looking for</summary>
+    <p>An internal audit role in asset management, where I can combine controls testing with data analytics.</p>
+  </details>
+
+  <details>
+    <summary>When I'm not working</summary>
+    <p>You can find me running, playing tennis or walking in the woods.</p>
+  </details>
+
+  </div></div>
+  <p style="margin-top:28px"><a class="btn main" href="projects.html">See my projects</a><a class="btn" href="#" data-link="notes_repo">My audit notes</a><a class="btn" href="contact.html">Contact me</a></p>
+</main>
+
+<footer><div class="wrap">Personal learning projects using public information only.</div></footer>
+<script src="links.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading list | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Martha Ji, CA</a>
+  <nav><a href="index.html">Home</a><a href="about.html">About me</a><a href="projects.html">Audit projects</a><a href="field-notes.html">Field Notes</a><a href="reading-list.html" aria-current="page">Reading list</a><a href="interviews.html">Interviews</a><a href="rest-is-history.html">History</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Reading list</h1>
+  <p>Books, magazines and podcasts I'm learning from at the moment. Filter by topic or by where I am with each one.</p>
+</div></section>
+
+<style>
+.status{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;border:1px solid var(--teal);color:var(--teal)}
+.status.done{background:var(--teal);color:var(--bg)}
+.book{grid-template-columns:1fr!important}
+.book h2{font-size:22px}
+.book .by{margin:0;color:var(--muted)}
+.book blockquote{margin:10px 0 0;padding-left:14px;border-left:3px solid var(--teal)}
+</style>
+<main class="wrap">
+  <p class="muted" style="font-size:14px;margin:0 0 6px">Topic</p>
+  <div class="filters" id="topics"></div>
+  <p class="muted" style="font-size:14px;margin:0 0 6px">Status</p>
+  <div class="filters" id="states"></div>
+  <div class="cards" id="list"></div>
+  <p class="muted" id="none" hidden>Nothing here yet.</p>
+</main>
+
+<footer><div class="wrap">Views are my own.</div></footer>
+
+<script>
+{
+  // TO ADD AN ITEM: copy one { ... } block below, change the details, and keep the commas between blocks.
+  // type: "Book", "Magazine", "Report", "Standard", "Podcast" or "Article"
+  // topic: "Audit", "Regulation", "Asset management", "Tax", "Sustainability", "Data" or "Career"
+  // status: "Reading", "Listening", "Finished" or "Want to read"
+  // about: what it is. takeaway: your own one-line takeaway (optional, shown as a quote)
+  // link: optional web address ("" for none)
+  const items = [
+    { title: "The Fund Industry: How Your Money Is Managed (2nd edition)", by: "Robert Pozen and Theresa Hamacher (Wiley)", type: "Book",
+      topic: "Asset management", status: "Reading", link: "https://www.wiley.com/en-gb/The+Fund+Industry%3A+How+Your+Money+is+Managed%2C+2nd+Edition-p-9781118929940",
+      about: "A tour of how funds are built, invested, sold, serviced and regulated, from mutual funds and money market funds to ETFs and hedge funds.",
+      takeaway: "" },
+    { title: "Tax Adviser", by: "Chartered Institute of Taxation and Association of Taxation Technicians", type: "Magazine",
+      topic: "Tax", status: "Reading", link: "https://www.taxadvisermagazine.com",
+      about: "The monthly journal of the CIOT and ATT, covering UK and international tax developments for tax professionals.",
+      takeaway: "" },
+    { title: "The Outthinking Investor", by: "PGIM", type: "Podcast",
+      topic: "Asset management", status: "Listening", link: "https://www.pgim.com/podcast/outthinking-investor",
+      about: "Conversations with economists, policymakers and investors on markets, geopolitics, policy and portfolio risk.",
+      takeaway: "" },
+    { title: "EY Sustainability Matters", by: "EY", type: "Podcast",
+      topic: "Sustainability", status: "Listening", link: "https://www.ey.com/en_gl/media/podcasts/sustainability-matters",
+      about: "Sustainability as a business issue: climate, ESG risks and opportunities, and what companies are doing about them.",
+      takeaway: "" },
+  ];
+
+  const topics = ["All", "Asset management", "Tax", "Sustainability", "Audit", "Regulation", "Data", "Career"];
+  const states = ["All", "Reading", "Listening", "Finished", "Want to read"];
+  let topic = "All", state = "All";
+  const list = document.getElementById("list"), none = document.getElementById("none");
+
+  const render = () => {
+    list.replaceChildren();
+    const shown = items.filter(i => (topic === "All" || i.topic === topic) && (state === "All" || i.status === state));
+    for (const i of shown) {
+      const card = document.createElement("div"); card.className = "card book";
+      const box = document.createElement("div");
+      const h = document.createElement("h2");
+      if (i.link) { const a = document.createElement("a"); a.href = i.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = i.title; h.append(a); }
+      else h.textContent = i.title;
+      const by = document.createElement("p"); by.className = "by"; by.textContent = i.by + " · " + i.type;
+      const tags = document.createElement("div"); tags.className = "tags";
+      const st = document.createElement("span"); st.className = "status" + (i.status === "Finished" ? " done" : ""); st.textContent = i.status;
+      const tp = document.createElement("span"); tp.textContent = i.topic;
+      tags.append(st, tp);
+      box.append(h, by, tags);
+      if (i.about) { const ab = document.createElement("p"); ab.style.margin = "8px 0 0"; ab.textContent = i.about; box.append(ab); }
+      if (i.takeaway) { const q = document.createElement("blockquote"); q.textContent = i.takeaway; box.append(q); }
+      card.append(box); list.append(card);
+    }
+    none.hidden = shown.length > 0;
+    for (const b of document.querySelectorAll("#topics button")) b.setAttribute("aria-pressed", b.dataset.v === topic);
+    for (const b of document.querySelectorAll("#states button")) b.setAttribute("aria-pressed", b.dataset.v === state);
+  };
+  const buttons = (id, vals, set) => {
+    const bar = document.getElementById(id);
+    for (const v of vals) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = v; b.dataset.v = v;
+      b.addEventListener("click", () => { set(v); render(); }); bar.append(b);
+    }
+  };
+  buttons("topics", topics, v => topic = v);
+  buttons("states", states, v => state = v);
+  render();
+}
+</script>
+<script src="links.js"></script>
+</body>
+</html>

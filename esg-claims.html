@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESG fund claims audit | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Martha Ji, CA</a>
+  <nav><a href="../index.html">Home</a><a href="../about.html">About me</a><a href="../projects.html" aria-current="page">Audit projects</a><a href="../field-notes.html">Field Notes</a><a href="../reading-list.html">Reading list</a><a href="../interviews.html">Interviews</a><a href="../rest-is-history.html">History</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p><a href="../projects.html">← All projects</a></p>
+  <p style="margin:0 0 6px;color:#d9ecee"><time datetime="2026-12-14">14 December 2026</time></p>
+  <h1>ESG fund claims: does the portfolio match the promise?</h1>
+  <p>A full internal audit of an Article 8 ESG bond fund's sustainability claims, from planning to report. I tested the pre-contractual promises against the annual disclosure, the audited holdings, the fund-name rules and the website.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="figs"><div><b>12</b>audit tests</div><div><b>334</b>issuers screened, 100% of holdings</div><div><b>3 of 3</b>ESG funds' annexes missing the gas exclusion</div><div><b>7</b>findings; opinion: needs improvement</div></div>
+
+  <p><a class="btn main" href="#" data-link="esg_repo">View code on GitHub</a> <a class="btn" href="#" data-link="esg_report">Read the full report</a> <a class="btn" href="#" data-link="esg_tableau">Tableau dashboard</a></p>
+
+  <nav class="toc" aria-label="Sections"><a href="#cycle">Audit cycle</a><a href="#scope">Scope and risks</a><a href="#controls">Controls</a><a href="#results">Results</a><a href="#claims">Claims vs evidence</a><a href="#esma">Naming rules</a><a href="#screen">Holdings screen</a><a href="#trend">Headroom</a><a href="#recon">Reconciliations</a><a href="#web">Website</a><a href="#findings">Findings</a><a href="#build">How I built it</a></nav>
+
+  <section class="sec" id="cycle">
+    <h2>The audit cycle</h2>
+    <p class="lede">An ESG fund makes three kinds of promise: what it will exclude, what it will tilt towards, and what it will report. I audited all three for one Article 8 global high-yield ESG bond fund run by a large asset manager (called Northgate here), then checked the manager's other ESG-named funds.</p>
+    <div class="flow">
+      <div><b>1. Planning</b><small>Objective, scope, criteria (SFDR, ESMA fund-name rules, anti-greenwashing guidance), materiality</small></div>
+      <div><b>2. Risk assessment</b><small>8 risks scored likelihood × impact</small></div>
+      <div><b>3. Risk and control matrix</b><small>10 controls taken from the fund's own documents; design assessed</small></div>
+      <div><b>4. Audit programme</b><small>12 tests linked to controls</small></div>
+      <div><b>5. Fieldwork</b><small>853-page audited annual report, 3 fund supplements, every holding screened, issuer filings</small></div>
+      <div class="bad"><b>6. Report</b><small>7 findings, rated; opinion: needs improvement</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="scope">
+    <h2>Scope and risks</h2>
+    <p class="lede">The fund promises to exclude harmful activities, to beat its benchmark on an impact score and on carbon intensity, and to keep at least 80% of the portfolio aligned. Because "ESG" is in its name, ESMA's fund-name guidelines also require the Paris-aligned benchmark exclusions on every holding.</p>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Two of eight risks are rated high, both about whether exclusions really work</h3>
+        <p class="cap">Inherent risk, likelihood × impact. Red: 15 or more. Amber: 9 to 14.</p>
+        <div class="scroll"><table class="heat" style="table-layout:fixed"><colgroup><col style="width:28%"><col span="5" style="width:14.4%"></colgroup><tr><th>Likelihood ↓<br>Impact →</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>5</td><td class='' style='background:var(--track)'></td><td class='P'></td><td class='N'></td><td class='N'></td><td class='N'></td></tr><tr><td>4</td><td class='' style='background:var(--track)'></td><td class='' style='background:var(--track)'></td><td class='P'>R5</td><td class='N'>R2</td><td class='N'>R1</td></tr><tr><td>3</td><td class='' style='background:var(--track)'></td><td class='' style='background:var(--track)'></td><td class='P'>R6, R7</td><td class='P'>R3</td><td class='N'></td></tr><tr><td>2</td><td class='' style='background:var(--track)'></td><td class='' style='background:var(--track)'></td><td class='' style='background:var(--track)'>R8</td><td class='' style='background:var(--track)'></td><td class='P'>R4</td></tr><tr><td>1</td><td class='' style='background:var(--track)'></td><td class='' style='background:var(--track)'></td><td class='' style='background:var(--track)'></td><td class='' style='background:var(--track)'></td><td class='' style='background:var(--track)'></td></tr></table></div>
+      </div>
+      <div class="fig">
+        <h3>Risk register</h3>
+        <div class="scroll"><table class="tbl"><thead><tr><th></th><th>Risk</th><th>Score</th><th>Rating</th></tr></thead><tbody><tr><td><b>R1</b></td><td>Holdings breach binding exclusions, including ESMA Paris-aligned exclusions</td><td>20</td><td><span class='pill fail'>High</span></td></tr><tr><td><b>R2</b></td><td>Screening-agent data gaps or misclassification</td><td>16</td><td><span class='pill fail'>High</span></td></tr><tr><td><b>R3</b></td><td>Periodic annex misstates attainment or does not match pre-contractual commitments</td><td>12</td><td><span class='pill warn'>Medium</span></td></tr><tr><td><b>R5</b></td><td>Website and marketing claims stale, inconsistent or unsupported</td><td>12</td><td><span class='pill warn'>Medium</span></td></tr><tr><td><b>R4</b></td><td>ESG-term fund name breaches ESMA 80% or exclusion test</td><td>10</td><td><span class='pill warn'>Medium</span></td></tr><tr><td><b>R6</b></td><td>Required SFDR documents not accessible to investors</td><td>9</td><td><span class='pill warn'>Medium</span></td></tr><tr><td><b>R7</b></td><td>Impact Rating methodology drift reduces real tilt versus benchmark</td><td>9</td><td><span class='pill warn'>Medium</span></td></tr><tr><td><b>R8</b></td><td>Claims persist after a rename, merger or closure</td><td>6</td><td><span class='pill neutral'>Low</span></td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="controls">
+    <h2>Risk and control matrix</h2>
+    <p class="lede">There was no access inside the firm, so I took each control from what the fund says it does, assessed its design, and then tested whether the outcomes it should produce appear in the audited data.</p>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th></th><th>Control as described</th><th>Type</th><th>Risks</th><th>Design</th></tr></thead><tbody><tr><td><b>C1</b></td><td>Exclusion List built from screening agents, NBIM and SVVK-ASIR lists; refreshed monthly</td><td>Preventive</td><td>R1,R2</td><td>Described - adequate</td></tr><tr><td><b>C2</b></td><td>Pre-trade and post-trade guideline monitoring against the Exclusion List; breaches disposed of under ESG Policy</td><td>Preventive / detective</td><td>R1</td><td>Described - adequate</td></tr><tr><td><b>C3</b></td><td>Analyst-assigned Impact Rating; 40 minimum; max 5% unrated</td><td>Preventive</td><td>R7</td><td>Described - methodology not public</td></tr><tr><td><b>C4</b></td><td>Weighted-average Impact Rating vs benchmark monitored</td><td>Detective</td><td>R7</td><td>Described - no early-warning level</td></tr><tr><td><b>C5</b></td><td>Scope 1+2 intensity cap 3,000 tCO2e/$m with green-bond carve-out</td><td>Preventive</td><td>R1,R2</td><td>Described - adequate</td></tr><tr><td><b>C6</b></td><td>WACI at least 33% below benchmark monitored</td><td>Detective</td><td>R1</td><td>Described - adequate</td></tr><tr><td><b>C7</b></td><td>Periodic SFDR annex prepared, reviewed and approved with the annual report</td><td>Detective</td><td>R3</td><td>Not described</td></tr><tr><td><b>C8</b></td><td>Fund naming governance under ESMA guidelines (rename, exclusions, 80% test)</td><td>Preventive</td><td>R4,R8</td><td>Evidenced by rename</td></tr><tr><td><b>C9</b></td><td>Marketing and website content review; fund data feed controls</td><td>Preventive / detective</td><td>R5</td><td>Not described</td></tr><tr><td><b>C10</b></td><td>Fund literature publishing and website monitoring</td><td>Detective</td><td>R6</td><td>Not described</td></tr></tbody></table></div>
+    <p class="src">Three controls (annex review, website content, document publishing) are not described anywhere public. That is itself an observation for a fund marketed on its ESG credentials.</p></div>
+  </section>
+
+  <section class="sec" id="results">
+    <h2>Test results</h2>
+    <div class="fig">
+      <h3>Five of 12 tests passed; three found exceptions</h3>
+      <div id="c-tests"></div>
+    </div>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th></th><th>Test and procedure</th><th>Population</th><th>Result</th></tr></thead><tbody><tr><td><b>T01</b></td><td><b>Control design review</b><br><span class='muted'>Map each binding element and disclosure to the control that delivers it, using public documents</span></td><td>10 controls</td><td><span class='pill warn'>Observation</span><br><small class='muted'>3 controls not described publicly (C7, C9, C10)</small></td></tr><tr><td><b>T02</b></td><td><b>Pre-contractual vs periodic consistency</b><br><span class='muted'>Agree each binding element and minimum proportion in the supplement to the reported indicator in the annex</span></td><td>5 binding elements</td><td><span class='pill pass'>Pass</span><br><small class='muted'></small></td></tr><tr><td><b>T03</b></td><td><b>ESMA exclusion criteria completeness</b><br><span class='muted'>Compare the ESMA criteria listed in each supplement with those listed in the periodic annex</span></td><td>3 ESG-named funds x 7 criteria</td><td><span class='pill fail'>Exception</span><br><small class='muted'>1 criterion missing in all 3 annexes</small></td></tr><tr><td><b>T04</b></td><td><b>ESMA 80% minimum proportion</b><br><span class='muted'>Compare reported % aligned with E/S characteristics to the 80% threshold</span></td><td>3 ESG-named funds</td><td><span class='pill pass'>Pass</span><br><small class='muted'></small></td></tr><tr><td><b>T05</b></td><td><b>Top investments reconciliation</b><br><span class='muted'>Agree the 15 largest investments in the annex to the audited schedule of investments</span></td><td>15 securities</td><td><span class='pill pass'>Pass</span><br><small class='muted'></small></td></tr><tr><td><b>T06</b></td><td><b>Asset allocation reconciliation</b><br><span class='muted'>Agree annex sector split and #2 Other to the schedule of investments</span></td><td>7 sector lines</td><td><span class='pill warn'>Observation</span><br><small class='muted'>Cash 0.58% vs 5.75%: basis not explained</small></td></tr><tr><td><b>T07</b></td><td><b>Holdings exclusion screen</b><br><span class='muted'>Keyword-screen all issuers, then test flagged issuers against public revenue evidence</span></td><td>334 issuers (355 holding lines), USD 169.2m</td><td><span class='pill fail'>Exception</span><br><small class='muted'>6 potential exceptions, 2 classification queries</small></td></tr><tr><td><b>T08</b></td><td><b>Trend and headroom analytics</b><br><span class='muted'>Four-year trend of each portfolio-level indicator versus its binding threshold</span></td><td>2 indicators x 4 years</td><td><span class='pill warn'>Observation</span><br><small class='muted'>Impact Rating margin down from 13% to 8%</small></td></tr><tr><td><b>T09</b></td><td><b>Range naming governance</b><br><span class='muted'>Inventory ESG-named funds; check renamed and closed funds</span></td><td>6 funds</td><td><span class='pill pass'>Pass</span><br><small class='muted'></small></td></tr><tr><td><b>T10</b></td><td><b>Website and marketing consistency</b><br><span class='muted'>Compare fund page facts with the supplement and audited figures</span></td><td>9 checks</td><td><span class='pill fail'>Exception</span><br><small class='muted'>4 exceptions, 1 to explain, 2 observations</small></td></tr><tr><td><b>T11</b></td><td><b>Sustainable investment and Taxonomy claims</b><br><span class='muted'>Agree 0% sustainable investment and 0% Taxonomy claims between documents</span></td><td>2 claims</td><td><span class='pill pass'>Pass</span><br><small class='muted'></small></td></tr><tr><td><b>T12</b></td><td><b>Issuer-level Impact Rating and carbon data</b><br><span class='muted'>Re-perform ratings and intensity tests</span></td><td>Proprietary data</td><td><span class='pill neutral'>Not testable</span><br><small class='muted'>Data not public</small></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="claims">
+    <h2>Claims vs evidence: the binding elements</h2>
+    <p class="lede">I matched each binding commitment in the pre-contractual disclosure to the result reported in the periodic disclosure for the year.</p>
+    <div class="fig">
+      <h3>All five binding elements were reported as met, with wide margins</h3>
+      <p class="cap">Reported result for the year to 30 June 2026 against the minimum committed. Impact and carbon are measured against the benchmark.</p>
+      <div id="c-com"></div>
+    </div>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th></th><th>Binding element</th><th>Commitment</th><th>FY26</th><th>FY25</th><th>Result</th></tr></thead><tbody><tr><td><b>SC1</b></td><td>Issuer not on Exclusion List (UNGC, tobacco, weapons, coal, arctic, oil sands, gambling, NBIM, SVVK-ASIR, ESMA PAB)</td><td>80%</td><td>99%</td><td>98%</td><td><span class='pill pass'>Met</span></td></tr><tr><td><b>SC2a</b></td><td>Impact Rating >= 40 (max 5% unrated, temporary)</td><td>75%</td><td>99%</td><td>98%</td><td><span class='pill pass'>Met</span></td></tr><tr><td><b>SC2b</b></td><td>Weighted-average Impact Rating above benchmark</td><td>above benchmark</td><td>8%</td><td>9%</td><td><span class='pill pass'>Met</span></td></tr><tr><td><b>SC3a</b></td><td>Scope 1+2 intensity <= 3,000 tCO2e per $m sales (green bond carve-out)</td><td>80%</td><td>99%</td><td>98%</td><td><span class='pill pass'>Met</span></td></tr><tr><td><b>SC3b</b></td><td>WACI at least 33% below benchmark</td><td>33%</td><td>55%</td><td>55%</td><td><span class='pill pass'>Met</span></td></tr></tbody></table></div>
+    <p class="src">Every binding element in the supplement has a matching indicator in the annex, measured as the average of four quarter-ends. The fund claims 0% sustainable investment and 0% Taxonomy alignment in both documents (test T11, pass).</p></div>
+  </section>
+
+  <section class="sec" id="esma">
+    <h2>The fund-name test</h2>
+    <p class="lede">For a fund with ESG in its name, ESMA requires at least 80% of investments to meet its characteristics, plus seven Paris-aligned exclusions. All three ESG-named funds report 99% aligned (pass). Then I compared the exclusions each supplement promises with those each annual disclosure says were applied.</p>
+    <div class="fig">
+      <h3>All three annual disclosures leave out the same exclusion: gas</h3>
+      <p class="cap">Seven ESMA exclusion criteria × three ESG-named funds. Teal: listed in both documents. Red: listed in the supplement but missing from the periodic annex.</p>
+      <div class="scroll"><table class="heat"><tr><th>Exclusion criterion</th><th>HY ESG fund</th><th>Total return ESG fund</th><th>US corporate ESG fund</th></tr><tr><td>OECD Guidelines violators</td><td class='Y'>Both</td><td class='Y'>Both</td><td class='Y'>Both</td></tr><tr><td>Tobacco cultivation/production</td><td class='Y'>Both</td><td class='Y'>Both</td><td class='Y'>Both</td></tr><tr><td>Controversial weapons</td><td class='Y'>Both</td><td class='Y'>Both</td><td class='Y'>Both</td></tr><tr><td>>=1% hard coal and lignite</td><td class='Y'>Both</td><td class='Y'>Both</td><td class='Y'>Both</td></tr><tr><td>>=10% oil fuels</td><td class='Y'>Both</td><td class='Y'>Both</td><td class='Y'>Both</td></tr><tr><td>>=50% gaseous fuels</td><td class='N'>Supplement only</td><td class='N'>Supplement only</td><td class='N'>Supplement only</td></tr><tr><td>>=50% electricity >100g CO2e/kWh</td><td class='Y'>Both</td><td class='Y'>Both</td><td class='Y'>Both</td></tr></table></div>
+      <p class="src">The same gap in three funds points to a template that was not updated, not a one-off typo. It matters because two of the holdings flagged in the next section are gas businesses. Finding F2.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="screen">
+    <h2>Holdings screen: do the exclusions show up in the portfolio?</h2>
+    <p class="lede">I parsed all 355 holding lines from the audited schedule of investments, reconciled them to the audited totals to the dollar (USD 169,178,666), and screened all 334 issuers. I then tested every flagged issuer against public revenue evidence: annual reports, bondholder reports and company filings.</p>
+    <div class="flow">
+      <div><b>334 issuers</b><small>100% of the portfolio, no sampling</small></div>
+      <div class="mid"><b>15 flagged</b><small>Keyword and industry screen against each exclusion</small></div>
+      <div class="bad"><b>6 potential exceptions</b><small>USD 1.16m, 0.67% of net assets</small></div>
+      <div class="mid"><b>2 classification queries</b><small>0.21% of net assets; the rules don't say how to treat them</small></div>
+      <div><b>5 cleared, 2 not testable</b><small>Services, low-carbon, or data not public</small></div>
+    </div>
+    <div class="fig">
+      <h3>Six holdings look like fuel or gas-power businesses above the thresholds</h3>
+      <p class="cap">Flagged issuers by % of net assets at 30 June 2026. Red: potential exception. Amber: classification query. Teal: cleared after testing.</p>
+      <div id="c-screen"></div>
+    </div>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>Issuer (anonymised)</th><th>Criterion engaged</th><th>Threshold</th><th>Public evidence</th><th>Assessment</th></tr></thead><tbody><tr><td>Gas-fired power for data centres</td><td>Electricity >100g CO2e/kWh; gaseous fuels supply</td><td>50%</td><td>Natural-gas-fired behind-the-meter generation is the core business</td><td><span class='pill fail'>Potential exception</span></td></tr><tr><td>US propane distributor</td><td>Oil or gaseous fuels distribution (propane)</td><td>10% / 50%</td><td>Propane was about 91% of revenue (H1 FY25)</td><td><span class='pill fail'>Potential exception</span></td></tr><tr><td>Gas-turbine power and oilfield logistics</td><td>Electricity >100g CO2e/kWh (gas turbines)</td><td>50%</td><td>Power segment exceeded 60% of Q3 2025 revenue</td><td><span class='pill fail'>Potential exception</span></td></tr><tr><td>US motor-fuel retailer</td><td>Oil fuels distribution (retail motor fuel)</td><td>10%</td><td>Business is primarily retail motor fuel marketing</td><td><span class='pill fail'>Potential exception</span></td></tr><tr><td>Gas gathering and processing</td><td>Gaseous fuels distribution / processing</td><td>50%</td><td>Natural gas gathering, processing and NGL transport is the whole business</td><td><span class='pill fail'>Potential exception</span></td></tr><tr><td>Gas pipelines and fuel terminals</td><td>Gaseous fuels / oil fuels distribution</td><td>50% / 10%</td><td>Natural gas gathering, pipelines and refined-product terminals</td><td><span class='pill fail'>Potential exception</span></td></tr><tr><td>Lottery products supplier</td><td>Gambling (fund-specific)</td><td>50%</td><td>Lottery products provider; supplier vs operator classification not documented</td><td><span class='pill warn'>Classification query</span></td></tr><tr><td>Conducted-energy weapon maker</td><td>Conventional weapons (fund-specific)</td><td>10%</td><td>Conducted-energy weapons about one-third of revenue; classification of conducted energy weapons not documented</td><td><span class='pill warn'>Classification query</span></td></tr><tr><td>Nuclear-led utility</td><td>Electricity >100g CO2e/kWh</td><td>50%</td><td>Generation mix predominantly nuclear and renewables</td><td><span class='pill pass'>Cleared</span></td></tr><tr><td>Aircraft maker on a sovereign fund's watch list</td><td>NBIM list</td><td>Exclusion decision</td><td>On NBIM list as Observation only; policy excludes 'Exclusion' decisions</td><td><span class='pill pass'>Cleared</span></td></tr><tr><td>Gas equipment manufacturer</td><td>Equipment for LNG/industrial gas</td><td>n/a</td><td>Equipment manufacturer, not fuel revenue</td><td><span class='pill pass'>Cleared</span></td></tr><tr><td>Gas compression services (A)</td><td>Oilfield services (gas compression)</td><td>n/a</td><td>Services to producers; not a fuel distributor under CDR 2020/1818</td><td><span class='pill pass'>Cleared</span></td></tr><tr><td>Gas compression services (B)</td><td>Oilfield services (gas compression)</td><td>n/a</td><td>Services to producers; not a fuel distributor under CDR 2020/1818</td><td><span class='pill pass'>Cleared</span></td></tr><tr><td>Steelmaker</td><td>Carbon intensity <= 3,000</td><td>3,000 t/$m</td><td>Steel; intensity data not public at issuer level - cannot test</td><td><span class='pill neutral'>Not testable</span></td></tr><tr><td>Aluminium smelter</td><td>Carbon intensity <= 3,000</td><td>3,000 t/$m</td><td>Primary aluminium; intensity data not public at issuer level - cannot test</td><td><span class='pill neutral'>Not testable</span></td></tr></tbody></table></div>
+    <p class="src">"Potential" because public filings are not the manager's screening data, and the manager may read "distribution" or "electricity generation" differently. The headline 99% alignment would still pass if all six were exceptions. But ESMA's exclusions are absolute for an ESG-named fund, and the disclosure states there were "no advertent breaches". Finding F1 (high).</p></div>
+  </section>
+
+  <section class="sec" id="trend">
+    <h2>Headroom: early warning before a limit is hit</h2>
+    <p class="lede">Each binding test passing today doesn't tell you whether it will pass next year. Four years of the fund's own comparatives show which margin is shrinking.</p>
+    <div class="fig">
+      <h3>The carbon margin is stable; the impact margin has narrowed every year</h3>
+      <p class="cap">Fund vs benchmark, year to June. Dashed line: binding limit. Each panel has its own scale.</p>
+      <div class="scroll"><svg class="svgbox" viewBox="0 0 760 270" role="img" aria-label="Impact Rating margin falls from 13% to 8%; carbon reduction holds at about 55% against a 33% limit">
+      <style>.t{font:600 14px Inter,sans-serif;fill:var(--ink)} .ax{font:12px Inter,sans-serif;fill:var(--muted)} .v{font:600 12px Inter,sans-serif;fill:var(--ink)} .grid{stroke:var(--rule)} .lim{stroke:var(--c-fail);stroke-dasharray:5 4;stroke-width:1.5} .limt{font:12px Inter,sans-serif;fill:var(--c-fail)} .ln{fill:none;stroke:var(--c-pass);stroke-width:2} .dot{fill:var(--c-pass);stroke:var(--bg);stroke-width:2}</style>
+      <text x='0' y='18' class='t'>Impact Rating: % above benchmark</text><line x1='40' x2='330' y1='230.0' y2='230.0' class='grid'/><text x='34' y='234.0' class='ax' text-anchor='end'>0</text><line x1='40' x2='330' y1='182.5' y2='182.5' class='grid'/><text x='34' y='186.5' class='ax' text-anchor='end'>5</text><line x1='40' x2='330' y1='135.0' y2='135.0' class='grid'/><text x='34' y='139.0' class='ax' text-anchor='end'>10</text><line x1='40' x2='330' y1='87.5' y2='87.5' class='grid'/><text x='34' y='91.5' class='ax' text-anchor='end'>15</text><line x1='40' x2='330' y1='40.0' y2='40.0' class='grid'/><text x='34' y='44.0' class='ax' text-anchor='end'>20</text><line x1='40' x2='330' y1='230.0' y2='230.0' class='lim'/><text x='330' y='224.0' class='limt' text-anchor='end'>Binding limit: above 0</text><polyline points='74.0,106.5 149.33333333333331,125.49999999999999 224.66666666666666,144.5 300.0,154.0' class='ln'/><circle cx='74.0' cy='106.5' r='5' class='dot'><title>FY23: 13%</title></circle><text x='74.0' y='95.5' class='v' text-anchor='middle'>13%</text><text x='74.0' y='250' class='ax' text-anchor='middle'>FY23</text><circle cx='149.33333333333331' cy='125.49999999999999' r='5' class='dot'><title>FY24: 11%</title></circle><text x='149.33333333333331' y='114.49999999999999' class='v' text-anchor='middle'>11%</text><text x='149.33333333333331' y='250' class='ax' text-anchor='middle'>FY24</text><circle cx='224.66666666666666' cy='144.5' r='5' class='dot'><title>FY25: 9%</title></circle><text x='224.66666666666666' y='133.5' class='v' text-anchor='middle'>9%</text><text x='224.66666666666666' y='250' class='ax' text-anchor='middle'>FY25</text><circle cx='300.0' cy='154.0' r='5' class='dot'><title>FY26: 8%</title></circle><text x='300.0' y='143.0' class='v' text-anchor='middle'>8%</text><text x='300.0' y='250' class='ax' text-anchor='middle'>FY26</text><text x='400' y='18' class='t'>Carbon intensity: % below benchmark</text><line x1='440' x2='730' y1='230.0' y2='230.0' class='grid'/><text x='434' y='234.0' class='ax' text-anchor='end'>0</text><line x1='440' x2='730' y1='182.5' y2='182.5' class='grid'/><text x='434' y='186.5' class='ax' text-anchor='end'>15</text><line x1='440' x2='730' y1='135.0' y2='135.0' class='grid'/><text x='434' y='139.0' class='ax' text-anchor='end'>30</text><line x1='440' x2='730' y1='87.5' y2='87.5' class='grid'/><text x='434' y='91.5' class='ax' text-anchor='end'>45</text><line x1='440' x2='730' y1='40.0' y2='40.0' class='grid'/><text x='434' y='44.0' class='ax' text-anchor='end'>60</text><line x1='440' x2='730' y1='125.49999999999999' y2='125.49999999999999' class='lim'/><text x='730' y='119.49999999999999' class='limt' text-anchor='end'>Binding limit: 33%</text><polyline points='474.0,59.0 549.3333333333334,74.83333333333334 624.6666666666666,55.83333333333334 700.0,55.83333333333334' class='ln'/><circle cx='474.0' cy='59.0' r='5' class='dot'><title>FY23: 54%</title></circle><text x='474.0' y='48.0' class='v' text-anchor='middle'>54%</text><text x='474.0' y='250' class='ax' text-anchor='middle'>FY23</text><circle cx='549.3333333333334' cy='74.83333333333334' r='5' class='dot'><title>FY24: 49%</title></circle><text x='549.3333333333334' y='63.83333333333334' class='v' text-anchor='middle'>49%</text><text x='549.3333333333334' y='250' class='ax' text-anchor='middle'>FY24</text><circle cx='624.6666666666666' cy='55.83333333333334' r='5' class='dot'><title>FY25: 55%</title></circle><text x='624.6666666666666' y='44.83333333333334' class='v' text-anchor='middle'>55%</text><text x='624.6666666666666' y='250' class='ax' text-anchor='middle'>FY25</text><circle cx='700.0' cy='55.83333333333334' r='5' class='dot'><title>FY26: 55%</title></circle><text x='700.0' y='44.83333333333334' class='v' text-anchor='middle'>55%</text><text x='700.0' y='250' class='ax' text-anchor='middle'>FY26</text></svg></div>
+      <p class="src">At the current rate of decline, the impact margin would reach an illustrative 3-point amber level in about three years. No internal early-warning level is disclosed. Observation F7.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="recon">
+    <h2>Reconciling the ESG disclosure to the audited accounts</h2>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Top 15 investments: 15 of 15 agree exactly</h3>
+        <div id="c-top"></div>
+        <p class="src">Security-level percentages in the periodic annex agreed to the audited schedule of investments, zero difference. They total 11.88% of net assets.</p>
+      </div>
+      <div class="fig">
+        <h3>Sector split agrees, except cash</h3>
+        <div id="c-alloc"></div>
+        <p class="src">The annex probably shows exposure (cash backing derivatives is allocated to them), while the accounts show the year-end balance sheet. The annex gives no basis note. Finding F6.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="web">
+    <h2>The website: what an investor actually sees</h2>
+    <p class="lede">Anti-greenwashing is about fair, clear and current claims where investors read them. I checked the fund page against the supplement and the audited figures.</p>
+    <div class="fig">
+      <h3>Two checks agree; four are exceptions</h3>
+      <div id="c-web"></div>
+      <div class="scroll" style="margin-top:14px"><table class="tbl"><thead><tr><th>Check</th><th>Fund page shows</th><th>Source of truth</th><th>Result</th></tr></thead><tbody><tr><td>SFDR classification shown</td><td>Article 8</td><td>Supplement: Article 8</td><td><span class='pill pass'>Agree</span></td></tr><tr><td>Objective wording</td><td>Income + capital appreciation applying ESG principles</td><td>Supplement objective</td><td><span class='pill pass'>Agree</span></td></tr><tr><td>Benchmark shown</td><td>'—' (blank)</td><td>Supplement names a developed-market high-yield index for SC2b/SC3b</td><td><span class='pill fail'>Exception</span></td></tr><tr><td>Fund net assets</td><td>USD 356.6m (as of 11 Dec 2026)</td><td>Audited accounts: USD 174.1m at 30 Jun 2026</td><td><span class='pill warn'>Explain: +105% since year end</span></td></tr><tr><td>Manager AUM date</td><td>Manager AUM 'as of 31 Mar 2025'</td><td>Page header: all data as of 11 Dec 2026</td><td><span class='pill fail'>Exception (stale)</span></td></tr><tr><td>Other country page</td><td>Fund net assets USD 164.8m 'as of 03 Nov 2025'</td><td>Same fund, current page shows Dec 2026</td><td><span class='pill fail'>Exception (stale)</span></td></tr><tr><td>Fund literature table</td><td>Empty ('Displaying - of')</td><td>Document service returns an error when called with blank language code; works with 'en'</td><td><span class='pill fail'>Exception</span></td></tr><tr><td>'Light Green Fund' label</td><td>Used in objective box</td><td>Not a regulatory term</td><td><span class='pill warn'>Observation</span></td></tr><tr><td>Fund selector naming</td><td>Mix of names with/without 'Fund'</td><td>Fund names per prospectus</td><td><span class='pill warn'>Observation</span></td></tr></tbody></table></div>
+      <p class="src">The empty document table was the most practical find. The page asks the document service for files with blank language and country codes and gets an error back, so investors see no supplement, annex or KID. The same request with a language code works. Findings F3 and F4.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="findings">
+    <h2>Findings</h2>
+    <div class="fig">
+      <h3>Seven findings; one high</h3>
+      <div id="c-find"></div>
+    </div>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th></th><th>Rating</th><th>Condition</th><th>Recommended action</th></tr></thead><tbody><tr><td><b>F1</b></td><td><span class='pill fail'>High</span></td><td><b>Holdings with public evidence of fossil-fuel revenue above ESMA thresholds</b><br><span class='muted'>Six issuers held at year end (USD 1.16m, 0.67% of net assets) have public evidence of revenue from fuel distribution or gas-fired power above the ESMA Paris-aligned thresholds the supplement commits to.</span></td><td>Obtain screening-agent output for the six issuers; document the classification; divest or record a breach; extend coverage checks for unrated private issuers.</td></tr><tr><td><b>F2</b></td><td><span class='pill warn'>Medium</span></td><td><b>Periodic annexes omit the gaseous-fuels exclusion</b><br><span class='muted'>All three ESG-named funds list seven ESMA criteria in the supplement but six in the periodic annex; the 50% gaseous-fuels criterion is missing.</span></td><td>Confirm whether the criterion was screened in FY26; correct the annex template; add a supplement-to-annex tie-out to the review checklist.</td></tr><tr><td><b>F3</b></td><td><span class='pill warn'>Medium</span></td><td><b>Website fund data stale or inconsistent</b><br><span class='muted'>Fund page shows no benchmark, a manager AUM figure dated 31 Mar 2025 under an 'as of 11 Dec 2026' header, and another country page shows net assets as of Nov 2025. Net assets of USD 356.6m vs USD 174.1m at year end need explaining.</span></td><td>Add benchmark field; date-stamp each data point; monthly reconciliation of country pages to one source.</td></tr><tr><td><b>F4</b></td><td><span class='pill warn'>Medium</span></td><td><b>Fund documents not displayed on the fund page</b><br><span class='muted'>The literature table on the fund page is empty because the page calls the literature service with blank language and country values and receives an error.</span></td><td>Fix the request parameters; add a synthetic check that each fund page lists its documents.</td></tr><tr><td><b>F5</b></td><td><span class='pill neutral'>Low</span></td><td><b>Classification judgements not documented</b><br><span class='muted'>Exclusion definitions do not say how conducted-energy weapons or lottery suppliers are treated; one issuer of each is held.</span></td><td>Record the classification decision for each edge case and publish the rule in the exclusion policy.</td></tr><tr><td><b>F6</b></td><td><span class='pill neutral'>Low</span></td><td><b>Annex allocation basis differs from the financial statements</b><br><span class='muted'>Annex shows cash at 0.58% and #2 Other at 1% (quarterly average); the audited schedule shows cash at 5.75% at year end. No bridge is given.</span></td><td>Add a short basis note to the annex.</td></tr><tr><td><b>F7</b></td><td><span class='pill neutral'>Observation</span></td><td><b>Impact Rating margin over benchmark is narrowing</b><br><span class='muted'>Margin fell from 13% (FY23) to 8% (FY26) while the binding test is simply 'above benchmark'.</span></td><td>Set an internal amber level (for example 3%) and report it to the ESG oversight forum.</td></tr></tbody></table></div>
+    <p class="src">Each finding in the full report is written as condition, criteria, cause, consequence and corrective action, with a suggested owner and date.</p></div>
+    <div class="fig">
+      <h3>Overall opinion: needs improvement</h3>
+      <p>The reporting framework is well built: specific commitments, results against each one, multi-year comparatives, top holdings that reconcile, and a transparent rename of a fund that dropped its ESG name. The gaps are at the edges, where claims meet third-party data (F1, F5), templates (F2, F6) and the website (F3, F4). F1 comes first, because the fund's name depends on it.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="build">
+    <h2>How I built it</h2>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Tools</h3>
+        <ul>
+          <li><b>Python (pandas):</b> extracted the 853-page annual report, parsed every holding line, reconciled it to the audited totals, and ran the screen and every test. Built-in assertions stop the run if a total doesn't tie.</li>
+          <li><b>Excel:</b> working papers with 498 live formulas (SUMIFS look-ups, pass/fail logic, risk scoring) and zero errors after recalculation. Blue cells are inputs; everything else recalculates.</li>
+          <li><b>Tableau:</b> anonymised extracts and a four-dashboard design: claims vs evidence, naming test, holdings screen, audit summary.</li>
+          <li><b>Jupyter notebook:</b> re-runs the whole audit top to bottom.</li>
+        </ul>
+      </div>
+      <div class="fig">
+        <h3>Limitations</h3>
+        <ul>
+          <li>Public sources only; no access to the manager's screening data, impact ratings or breach logs.</li>
+          <li>Holdings are tested at one date (year end), so trades during the year are not visible.</li>
+          <li>Issuer revenue splits come from public filings and company descriptions.</li>
+          <li>The manager, fund and issuers are anonymised on this page. Findings are framed as learning, not as conclusions about any firm.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">Personal learning project using public information only. The manager, fund and issuers are not named. Not affiliated with any firm.</div></footer>
+<script src="../charts.js"></script>
+<script>
+{
+
+stack("c-tests", [{"label": "Passed", "value": 5, "cls": "pass"}, {"label": "Observation", "value": 3, "cls": "warn"}, {"label": "Exception", "value": 3, "cls": "fail"}, {"label": "Not testable", "value": 1, "cls": "neutral"}]);
+pairbars("c-com", [{"label": "SC1 Exclusions", "a": 99, "b": 80, "at": "99%", "bt": "80%"}, {"label": "SC2a Low-impact avoidance", "a": 99, "b": 75, "at": "99%", "bt": "75%"}, {"label": "SC2b Positive impact tilt", "a": 8, "b": 0, "at": "8%", "bt": "> 0%"}, {"label": "SC3a Carbon outlier exclusion", "a": 99, "b": 80, "at": "99%", "bt": "80%"}, {"label": "SC3b Carbon intensity tilt", "a": 55, "b": 33, "at": "55%", "bt": "33%"}], {max: 100, la: "Reported FY26", lb: "Committed minimum"});
+hbars("c-screen", [{"label": "Gas-fired power for data centres", "value": 0.218, "text": "0.22%", "cls": "fail", "tip": "Gas-fired power for data centres: Potential exception, 0.22% of net assets"}, {"label": "US propane distributor", "value": 0.128, "text": "0.13%", "cls": "fail", "tip": "US propane distributor: Potential exception, 0.13% of net assets"}, {"label": "Gas-turbine power and oilfield logistics", "value": 0.125, "text": "0.12%", "cls": "fail", "tip": "Gas-turbine power and oilfield logistics: Potential exception, 0.12% of net assets"}, {"label": "US motor-fuel retailer", "value": 0.086, "text": "0.09%", "cls": "fail", "tip": "US motor-fuel retailer: Potential exception, 0.09% of net assets"}, {"label": "Gas gathering and processing", "value": 0.059, "text": "0.06%", "cls": "fail", "tip": "Gas gathering and processing: Potential exception, 0.06% of net assets"}, {"label": "Gas pipelines and fuel terminals", "value": 0.052, "text": "0.05%", "cls": "fail", "tip": "Gas pipelines and fuel terminals: Potential exception, 0.05% of net assets"}, {"label": "Lottery products supplier", "value": 0.123, "text": "0.12%", "cls": "warn", "tip": "Lottery products supplier: Classification query, 0.12% of net assets"}, {"label": "Conducted-energy weapon maker", "value": 0.091, "text": "0.09%", "cls": "warn", "tip": "Conducted-energy weapon maker: Classification query, 0.09% of net assets"}, {"label": "Nuclear-led utility", "value": 0.825, "text": "0.82%", "cls": "hi", "tip": "Nuclear-led utility: Cleared, 0.82% of net assets"}, {"label": "Aircraft maker on a sovereign fund's watch list", "value": 0.558, "text": "0.56%", "cls": "hi", "tip": "Aircraft maker on a sovereign fund's watch list: Cleared, 0.56% of net assets"}, {"label": "Gas equipment manufacturer", "value": 0.443, "text": "0.44%", "cls": "hi", "tip": "Gas equipment manufacturer: Cleared, 0.44% of net assets"}, {"label": "Gas compression services (A)", "value": 0.087, "text": "0.09%", "cls": "hi", "tip": "Gas compression services (A): Cleared, 0.09% of net assets"}, {"label": "Gas compression services (B)", "value": 0.046, "text": "0.05%", "cls": "hi", "tip": "Gas compression services (B): Cleared, 0.05% of net assets"}], {max: 0.9});
+stack("c-top", [{label: "Agree", value: 15, cls: "pass"}, {label: "Difference", value: 0, cls: "fail"}]);
+hbars("c-alloc", [{"label": "US Government", "value": 0.01, "text": "0.76 vs 0.75", "cls": "pass"}, {"label": "Bank loans", "value": 0.01, "text": "3.81 vs 3.80", "cls": "pass"}, {"label": "Cash", "value": 5.17, "text": "0.58 vs 5.75", "cls": "warn"}], {max: 6, refLabel: "Bar length: gap in percentage points between annex and accounts"});
+stack("c-web", [{label: "Agree", value: 2, cls: "pass"}, {label: "Exception", value: 4, cls: "fail"}, {label: "To explain or observation", value: 3, cls: "warn"}]);
+stack("c-find", [{"label": "High", "value": 1, "cls": "fail"}, {"label": "Medium", "value": 3, "cls": "warn"}, {"label": "Low", "value": 2, "cls": "neutral"}, {"label": "Observation", "value": 1, "cls": "neutral"}]);
+
+}
+</script>
+<script src="../links.js"></script>
+</body>
+</html>
