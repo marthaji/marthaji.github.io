@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing a bank's anti-money laundering controls | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Martha Ji, CA</a>
+  <nav><a href="index.html">Home</a><a href="about.html">About me</a><a href="projects.html" aria-current="page">Audit projects</a><a href="field-notes.html">Field Notes</a><a href="reading-list.html">Reading list</a><a href="interviews.html">Interviews</a><a href="rest-is-history.html">History</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p><a href="projects.html">← All projects</a></p>
+  <p style="margin:0 0 6px;color:#d9ecee"><time datetime="2026-12-16">16 December 2026</time></p>
+  <h1>Testing a bank's anti-money laundering controls</h1>
+  <p>A full internal audit of a fictional UK bank, from mapping the rules to reporting to the audit committee. I tested whether its controls could spot and report money laundering.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="figs"><div><b>24</b>rules mapped to 18 controls</div><div><b>284,529</b>simulated payments tested</div><div><b>8 of 18</b>controls ineffective</div><div><b>9</b>findings; opinion: unsatisfactory</div></div>
+
+  <p data-needs="aml_tableau"><a class="btn main" href="#" data-link="aml_tableau">Tableau dashboard</a></p>
+
+  <div class="callout"><b>The bank is fictional.</b> Larkmere Bank, its data, the walkthrough notes and the causes are invented, and I planted errors for the tests to find. The regulations and FCA cases are real.</div>
+
+  <nav class="toc" aria-label="Sections"><a href="#steps">How I did it</a><a href="#risks">Risks</a><a href="#results">Results</a><a href="#tests">The 18 tests</a><a href="#payments">Payments gap</a><a href="#alerts">Late alerts</a><a href="#customers">Customer checks</a><a href="#ai">AI tool</a><a href="#law">Law change</a><a href="#findings">Findings</a><a href="#limits">Limitations</a></nav>
+
+  <section class="sec" id="steps">
+    <h2>How I did it</h2>
+    <p class="lede">Six steps, following a standard internal audit cycle.</p>
+    <div class="flow">
+      <div><b>1. Rules</b><small>24 requirements from the Money Laundering Regulations, the FCA Handbook, the Proceeds of Crime Act and industry guidance</small></div>
+      <div><b>2. Risks and controls</b><small>10 risks linked to 18 controls, each with an owner in the bank</small></div>
+      <div><b>3. Data</b><small>A year of simulated records, with planted errors kept in a separate answer key</small></div>
+      <div><b>4. Testing</b><small>Each control tested in Python, mostly on every record rather than a sample</small></div>
+      <div><b>5. Conclusions</b><small>Every control rated, and nine findings with causes and actions</small></div>
+      <div><b>6. Reporting</b><small>An audit report, five committee slides and an Excel workbook</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="risks">
+    <h2>What could go wrong</h2>
+    <p class="lede">I scored ten risks before looking at any controls, then matched each one to the controls that should manage it.</p>
+    <div class="fig">
+      <h3>Eight of the ten risks are high</h3>
+      <p class="cap">Likelihood multiplied by impact, out of 25. The scores are my judgement. 15 or more is high.</p>
+      <div id="c-risks"></div>
+      <div class="legend"><span><i class="k-fail"></i>High</span><span><i class="k-warn"></i>Medium</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="results">
+    <h2>Results</h2>
+    <p class="lede">One control was effective, nine need improvement and eight were ineffective.</p>
+    <div class="fig">
+      <h3>Only one control in 18 worked as it should</h3>
+      <div id="c-concl"></div>
+    </div>
+    <div class="fig">
+      <h3>The failure rate alone does not decide the rating</h3>
+      <p class="cap">Share of items that failed each test. Colours show my conclusion.</p>
+      <div id="c-rates"></div>
+      <div class="legend"><span><i class="k-fail"></i>Ineffective</span><span><i class="k-warn"></i>Needs improvement</span><span><i class="k-pass"></i>Effective</span></div>
+      <p class="src">C08 failed for only 1.2% of payments, but I rated it ineffective: for nine days it missed every incoming BACS payment, and nobody noticed. Simulated data.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="tests">
+    <h2>The 18 tests</h2>
+    <p class="lede">I tested every record where I could, and used samples or checklists for C01, C14 and C16.</p>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>Control and test</th><th>Result</th></tr></thead><tbody><tr><td><b>C01 Business-wide risk assessment</b><br><span class='muted'>Reviewed the risk assessment against nine checks</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>1 of 9 failed</span></td></tr><tr><td><b>C02 New product and change approval</b><br><span class='muted'>Compared launch dates with Compliance sign-off dates</span></td><td><span class='pill fail'>Ineffective</span><br><span class='muted' style='white-space:nowrap'>2 of 14 failed</span></td></tr><tr><td><b>C03 Identity and purpose check before activation</b><br><span class='muted'>Checked identity and purpose were recorded before each account opened</span></td><td><span class='pill pass'>Effective</span><br><span class='muted' style='white-space:nowrap'>0 of 800 failed</span></td></tr><tr><td><b>C04 Customer risk scoring</b><br><span class='muted'>Recalculated the risk score of every customer</span></td><td><span class='pill fail'>Ineffective</span><br><span class='muted' style='white-space:nowrap'>160 of 4,000 failed</span></td></tr><tr><td><b>C05 Enhanced checks and PEP approval</b><br><span class='muted'>Checked evidence and approval for each customer needing enhanced checks</span></td><td><span class='pill fail'>Ineffective</span><br><span class='muted' style='white-space:nowrap'>13 of 81 failed</span></td></tr><tr><td><b>C06 Scheduled customer reviews</b><br><span class='muted'>Recalculated every review due date and aged the overdue ones</span></td><td><span class='pill fail'>Ineffective</span><br><span class='muted' style='white-space:nowrap'>290 of 4,000 failed</span></td></tr><tr><td><b>C07 Trigger-based reviews</b><br><span class='muted'>Matched each change event to a review within 30 days</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>27 of 599 failed</span></td></tr><tr><td><b>C08 Transaction data completeness check</b><br><span class='muted'>Compared every payment with the monitoring system's records</span></td><td><span class='pill fail'>Ineffective</span><br><span class='muted' style='white-space:nowrap'>3,412 of 284,529 failed</span></td></tr><tr><td><b>C09 Monitoring rule and threshold review</b><br><span class='muted'>Re-ran the bank's rules on all payments, and looked for cash kept just under the limit</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>25 of 1,945 failed</span></td></tr><tr><td><b>C10 Alert review deadline</b><br><span class='muted'>Recalculated working days from alert to decision</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>123 of 1,920 failed</span></td></tr><tr><td><b>C11 Alert decision record and quality check</b><br><span class='muted'>Looked for missing reasons or evidence, and re-performed 25 decisions</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>41 of 1,360 failed</span></td></tr><tr><td><b>C12 Nominated officer decision and report</b><br><span class='muted'>Measured the time from decision to report, and checked reasons</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>9 of 137 failed</span></td></tr><tr><td><b>C13 Payment block while consent is pending</b><br><span class='muted'>Checked no payment left while consent was pending</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>1 of 18 failed</span></td></tr><tr><td><b>C14 Management information and annual MLRO report</b><br><span class='muted'>Recalculated nine figures in three committee reports</span></td><td><span class='pill fail'>Ineffective</span><br><span class='muted' style='white-space:nowrap'>1 of 9 failed</span></td></tr><tr><td><b>C15 Compliance testing and action tracking</b><br><span class='muted'>Looked for overdue actions with no approved extension</span></td><td><span class='pill fail'>Ineffective</span><br><span class='muted' style='white-space:nowrap'>6 of 40 failed</span></td></tr><tr><td><b>C16 Human check on AI alert closures</b><br><span class='muted'>Re-reviewed 300 alerts closed by the AI tool</span></td><td><span class='pill fail'>Ineffective</span><br><span class='muted' style='white-space:nowrap'>21 of 300 failed</span></td></tr><tr><td><b>C17 Role-based training</b><br><span class='muted'>Matched staff training dates to system access</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>11 of 420 failed</span></td></tr><tr><td><b>C18 Record keeping and deletion</b><br><span class='muted'>Compared closed accounts with deletion dates</span></td><td><span class='pill warn'>Needs improvement</span><br><span class='muted' style='white-space:nowrap'>4 of 300 failed</span></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="payments">
+    <h2>Nine days of payments nobody monitored</h2>
+    <p class="lede">I compared every payment in the bank's records with the list its monitoring system received.</p>
+    <div class="fig">
+      <h3>No incoming BACS payment reached the monitoring system from 23 to 31 March</h3>
+      <p class="cap">Incoming BACS payments per working day, 18 March to 7 April 2026. Red means not monitored.</p>
+      <div id="c-days"></div>
+      <div class="legend"><span><i class="k-fail"></i>Not monitored</span><span><i class="k-neutral"></i>Monitored</span></div>
+      <p class="src">3,412 payments worth £8.9m. Simulated data.</p>
+    </div>
+    <div class="callout bad"><b>Why it matters (F1, High).</b> I re-ran the bank's own rules on the missing payments and found at least 16 alerts that were never raised. An action to add BACS to the daily check had been due since January. The FCA described a similar blind spot in its 2025 notice on Nationwide, where a rule for payments over £1m did not cover BACS.</div>
+  </section>
+
+  <section class="sec" id="alerts">
+    <h2>Late alerts, and a report that understated them</h2>
+    <p class="lede">When the system flags a payment, staff have 2 or 10 working days to decide what to do, depending on priority.</p>
+    <div class="grid2">
+      <div class="fig">
+        <h3>Most late decisions came from April to June</h3>
+        <p class="cap">Share of alerts decided late or still open past the deadline, by month raised.</p>
+        <div id="c-late"></div>
+        <p class="src">123 of 1,920 alerts were late, 96 of them raised from April to June.</p>
+      </div>
+      <div class="fig">
+        <h3>In May the committee was told 11 were overdue, not 29</h3>
+        <p class="cap">Overdue alerts at month end, January to September 2026.</p>
+        <div id="c-over"></div>
+      </div>
+    </div>
+    <div class="callout bad"><b>Why it matters (F6, Medium).</b> Senior management could not act on a backlog it could not see. The figure should come straight from the alert system.</div>
+  </section>
+
+  <section class="sec" id="customers">
+    <h2>Customer checks</h2>
+    <p class="lede">A bank needs to know who its customers are, how risky they are, and whether that has changed.</p>
+    <div class="grid2">
+      <div class="fig">
+        <h3>One in three medium-risk reviews was overdue</h3>
+        <p class="cap">Share of customers whose scheduled review was late at 30 September 2026.</p>
+        <div id="c-rev"></div>
+      </div>
+      <div class="fig">
+        <h3>13 of 81 high-risk customers had missing or late checks</h3>
+        <p class="cap">What went wrong with the enhanced checks.</p>
+        <div id="c-edd"></div>
+      </div>
+    </div>
+    <div class="callout bad"><b>The root of the problem (F3, High).</b> When a customer's occupation was blank, the system scored it as zero instead of stopping. That rated 148 customers Low without the facts to support it.</div>
+  </section>
+
+  <section class="sec" id="ai">
+    <h2>Auditing an AI tool that closes alerts</h2>
+    <p class="lede">When AI closes an alert wrongly, nothing looks wrong. I re-reviewed a random sample of 300 alerts the tool had closed.</p>
+    <div class="fig">
+      <h3>The new version performed worst for small businesses</h3>
+      <p class="cap">Share of AI-closed alerts that looked suspicious on re-review.</p>
+      <div id="c-ai"></div>
+      <p class="src">The groups are small, so treat the exact rates with care. The re-review judgements were simulated.</p>
+    </div>
+    <div class="fig">
+      <h3>Staff checks on the tool stopped in July</h3>
+      <p class="cap">Share of AI-closed alerts that staff re-checked, by month closed. The bank's policy is 10% each week.</p>
+      <div id="c-chk"></div>
+      <p class="src">No checks were done on alerts closed from 6 July to 23 August 2026.</p>
+    </div>
+    <div class="callout bad"><b>What else I found (F2, High).</b> Version 2.1 went live 16 days before Compliance approved it. Staff checks stopped for seven weeks, and the 60 checks that were done all agreed with the tool. A check that never disagrees may not be a real check.</div>
+  </section>
+
+  <section class="sec" id="law">
+    <h2>The law changed halfway through</h2>
+    <p>Until 30 June 2026, links to countries on either of two Financial Action Task Force lists triggered enhanced checks automatically. Since then, only the "call for action" list does.</p>
+    <p>I tested each customer against the rule in force on the day their account became active. Using the old rule all year would have produced nine false exceptions.</p>
+    <div class="fig">
+      <h3>Using the wrong rule would have overstated the problem</h3>
+      <p class="cap">Enhanced checks test (C05), with each version of the rule.</p>
+      <div id="c-law"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="findings">
+    <h2>Findings</h2>
+    <p class="lede">Overall opinion: <b>unsatisfactory</b>. The common cause is that the bank's systems let staff skip a step.</p>
+    <div class="fig">
+      <h3>Five of the nine findings are high</h3>
+      <div id="c-find"></div>
+    </div>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>ID</th><th>Rating</th><th>Finding and action</th></tr></thead><tbody><tr><td>F1</td><td><span class='pill High'>High</span></td><td><b>Nine days of BACS payments were never monitored</b><br><span class='muted'>3,412 BACS credits worth £8.9m did not reach the monitoring system between 23 and 31 March 2026 (nine days, seven of them working days). At least 16 alerts should have been raised and were not.</span><br><b>Action:</b> Add every payment type to the reconciliation. Run the missed payments through the rules and review the 16 alerts.</td></tr><tr><td>F2</td><td><span class='pill High'>High</span></td><td><b>The AI tool closes suspicious alerts, mostly for small businesses</b><br><span class='muted'>Of 300 closures re-reviewed, 21 looked suspicious. For small businesses under version 2.1 it was 16 of 97 (16.5%), against 2 of 101 under version 1.0. No staff checks were done from 6 July to 23 August 2026.</span><br><b>Action:</b> Stop the tool closing small business alerts now. Re-review the version 2.1 closures. Restart only after Compliance approval.</td></tr><tr><td>F3</td><td><span class='pill High'>High</span></td><td><b>High-risk customers are not reliably identified or checked</b><br><span class='muted'>148 customers were rated Low with occupation left blank, and 12 were rated Medium when their score was High. Of 81 new customers needing enhanced checks, 13 had none, lacked evidence or were approved late.</span><br><b>Action:</b> Stop scoring when a field is blank. Block activation until approval is recorded. Re-score the 160 customers.</td></tr><tr><td>F4</td><td><span class='pill High'>High</span></td><td><b>One in three medium-risk customer reviews is overdue</b><br><span class='muted'>290 reviews were overdue at 30 September 2026: 214 medium risk (33%), 19 high risk (18%) and 57 low risk (2%). Another 27 of 599 trigger-based reviews were late or missing.</span><br><b>Action:</b> Clear the 19 high-risk reviews first. Set a monthly target for the rest and report progress to the committee.</td></tr><tr><td>F5</td><td><span class='pill High'>High</span></td><td><b>One payment was released while consent was pending</b><br><span class='muted'>£37,617 was released one working day after the report, with no response from the National Crime Agency. The notice period ran to 20 July 2026. Separately, six reports were sent late and three decisions not to report had no reason.</span><br><b>Action:</b> Get legal advice on this case. Require two people to release a block.</td></tr><tr><td>F6</td><td><span class='pill Medium'>Medium</span></td><td><b>Alerts were late from April to June, and the committee was not told the full picture</b><br><span class='muted'>123 of 1,920 alerts missed their deadline, 96 of them created from April to June. The May report showed 11 overdue alerts when there were 29. 41 decisions had no reason or evidence.</span><br><b>Action:</b> Escalate breaches automatically. Produce committee figures straight from the alert system.</td></tr><tr><td>F7</td><td><span class='pill Medium'>Medium</span></td><td><b>Monitoring rules miss cash split to stay under the limit</b><br><span class='muted'>Nine personal customers kept their weekly cash just under £10,000 in six to eight separate weeks. None triggered the cash rule.</span><br><b>Action:</b> Add a rule for repeated near-limit deposits. Review the nine customers.</td></tr><tr><td>F8</td><td><span class='pill Medium'>Medium</span></td><td><b>Change approvals and overdue actions are not enforced</b><br><span class='muted'>Two of 14 changes launched before sign-off. Six of 40 compliance actions were overdue without an approved extension.</span><br><b>Action:</b> Block launches without sign-off. Report overdue actions to the committee monthly.</td></tr><tr><td>F9</td><td><span class='pill Low'>Low</span></td><td><b>Housekeeping: training, records and the risk assessment</b><br><span class='muted'>11 of 420 staff had overdue training but active access. Four closed-customer records were kept too long. The risk assessment was not updated for the 30 June 2026 law change.</span><br><b>Action:</b> Remove access automatically. Delete the four records. Refresh the assessment.</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="limits">
+    <h2>Limitations</h2>
+    <ul>
+      <li>The data is simulated, so the results say nothing about any real bank.</li>
+      <li>The tests found every planted error. That shows they work on this data, not that they would catch everything in practice.</li>
+      <li>In a real audit, a person would review each alert, and the causes would come from interviews and evidence.</li>
+      <li>Sanctions screening, refunds for payment scams, correspondent banking, cryptoassets and trade finance are out of scope.</li>
+    </ul>
+    <p class="muted">Main sources: <a href="https://www.legislation.gov.uk/uksi/2017/692/contents">Money Laundering Regulations 2017</a>, <a href="https://www.legislation.gov.uk/uksi/2026/621/regulation/19/made">2026 amendments, regulation 19</a>, <a href="https://handbook.fca.org.uk/handbook/sysc6/sysc6s3">FCA Handbook SYSC 6.3</a>, <a href="https://www.fca.org.uk/publication/final-notices/nationwide-building-society-2025.pdf">FCA notice on Nationwide</a> and <a href="https://www.fca.org.uk/publication/final-notices/monzo-bank-limited.pdf">FCA notice on Monzo</a>.</p>
+  </section>
+  <p class="muted" style="font-size:14px;margin-top:40px"><em>I set the question and scope and make the final judgements. AI writes the code and does the routine analysis. For learning and professional development only, not for commercial use.</em></p>
+</main>
+
+<footer><div class="wrap">Personal learning projects using public information and simulated data. Not affiliated with any firm named or described.</div></footer>
+<script src="charts.js"></script>
+<script>
+hbars("c-risks", [{"label": "Opening accounts without real checks", "value": 20, "text": "20", "cls": "fail", "tip": "Opening accounts without real checks: likelihood 4, impact 5"}, {"label": "Wrong customer risk rating", "value": 20, "text": "20", "cls": "fail", "tip": "Wrong customer risk rating: likelihood 4, impact 5"}, {"label": "Suspicious payments not flagged", "value": 20, "text": "20", "cls": "fail", "tip": "Suspicious payments not flagged: likelihood 4, impact 5"}, {"label": "Alerts late or wrongly closed", "value": 20, "text": "20", "cls": "fail", "tip": "Alerts late or wrongly closed: likelihood 5, impact 4"}, {"label": "Customer information out of date", "value": 16, "text": "16", "cls": "fail", "tip": "Customer information out of date: likelihood 4, impact 4"}, {"label": "Bank misjudges its own risk", "value": 15, "text": "15", "cls": "fail", "tip": "Bank misjudges its own risk: likelihood 3, impact 5"}, {"label": "Suspicion not reported", "value": 15, "text": "15", "cls": "fail", "tip": "Suspicion not reported: likelihood 3, impact 5"}, {"label": "Management not told or does not act", "value": 15, "text": "15", "cls": "fail", "tip": "Management not told or does not act: likelihood 3, impact 5"}, {"label": "AI closes genuine alerts", "value": 12, "text": "12", "cls": "warn", "tip": "AI closes genuine alerts: likelihood 3, impact 4"}, {"label": "Untrained staff or missing records", "value": 9, "text": "9", "cls": "warn", "tip": "Untrained staff or missing records: likelihood 3, impact 3"}], {max: 25});
+stack("c-concl", [{label: "Ineffective", value: 8, cls: "fail"}, {label: "Needs improvement", value: 9, cls: "warn"}, {label: "Effective", value: 1, cls: "pass"}]);
+hbars("c-late", [{"label": "Oct 2025", "value": 4.9, "text": "4.9% (6 of 122)", "cls": ""}, {"label": "Nov 2025", "value": 4.2, "text": "4.2% (5 of 120)", "cls": ""}, {"label": "Dec 2025", "value": 1.9, "text": "1.9% (3 of 155)", "cls": ""}, {"label": "Jan 2026", "value": 2.4, "text": "2.4% (3 of 126)", "cls": ""}, {"label": "Feb 2026", "value": 1.1, "text": "1.1% (2 of 187)", "cls": ""}, {"label": "Mar 2026", "value": 1.3, "text": "1.3% (2 of 158)", "cls": ""}, {"label": "Apr 2026", "value": 15.6, "text": "15.6% (28 of 179)", "cls": "fail"}, {"label": "May 2026", "value": 28.1, "text": "28.1% (43 of 153)", "cls": "fail"}, {"label": "Jun 2026", "value": 13.9, "text": "13.9% (25 of 180)", "cls": "fail"}, {"label": "Jul 2026", "value": 1.1, "text": "1.1% (2 of 177)", "cls": ""}, {"label": "Aug 2026", "value": 0.7, "text": "0.7% (1 of 137)", "cls": ""}, {"label": "Sep 2026", "value": 1.3, "text": "1.3% (3 of 226)", "cls": ""}], {max: 35});
+pairbars("c-over", [{"label": "Jan", "a": 1, "b": 1, "at": "1", "bt": "1"}, {"label": "Feb", "a": 1, "b": 1, "at": "1", "bt": "1"}, {"label": "Mar", "a": 1, "b": 1, "at": "1", "bt": "1"}, {"label": "Apr", "a": 11, "b": 11, "at": "11", "bt": "11"}, {"label": "May", "a": 29, "b": 11, "at": "29", "bt": "11"}, {"label": "Jun", "a": 31, "b": 31, "at": "31", "bt": "31"}, {"label": "Jul", "a": 0, "b": 0, "at": "0", "bt": "0"}, {"label": "Aug", "a": 0, "b": 0, "at": "0", "bt": "0"}, {"label": "Sep", "a": 0, "b": 0, "at": "0", "bt": "0"}], {max: 35, la: "Recalculated by me", lb: "Reported to the committee"});
+hbars("c-rev", [{"label": "Medium risk", "value": 33.2, "text": "33.2% (214 of 645)", "cls": "fail"}, {"label": "High risk", "value": 17.9, "text": "17.9% (19 of 106)", "cls": "fail"}, {"label": "Low risk", "value": 1.8, "text": "1.8% (57 of 3,249)", "cls": ""}], {max: 40});
+hbars("c-edd", [{"label": "Approved after the account opened", "value": 6, "text": "6", "cls": "fail"}, {"label": "No source of wealth and funds evidence", "value": 4, "text": "4", "cls": "fail"}, {"label": "No record of enhanced checks", "value": 3, "text": "3", "cls": "fail"}], {max: 8});
+hbars("c-chk", [{"label": "Feb 2026", "value": 11.7, "text": "11.7%", "tip": "9 of 77 alerts checked", "cls": "hi"}, {"label": "Mar 2026", "value": 13.2, "text": "13.2%", "tip": "9 of 68 alerts checked", "cls": "hi"}, {"label": "Apr 2026", "value": 12.0, "text": "12.0%", "tip": "10 of 83 alerts checked", "cls": "hi"}, {"label": "May 2026", "value": 13.7, "text": "13.7%", "tip": "7 of 51 alerts checked", "cls": "hi"}, {"label": "Jun 2026", "value": 16.4, "text": "16.4%", "tip": "12 of 73 alerts checked", "cls": "hi"}, {"label": "Jul 2026", "value": 0.0, "text": "0.0%", "tip": "0 of 53 alerts checked", "cls": "fail"}, {"label": "Aug 2026", "value": 4.3, "text": "4.3%", "tip": "2 of 47 alerts checked", "cls": "fail"}, {"label": "Sep 2026", "value": 12.9, "text": "12.9%", "tip": "11 of 85 alerts checked", "cls": "hi"}], {max: 20, ref: 10, refLabel: "Dashed line: the 10% policy"});
+pairbars("c-law", [{"label": "Correct rule on each date", "a": 81, "b": 13, "at": "81", "bt": "13"}, {"label": "Old rule all year", "a": 90, "b": 22, "at": "90", "bt": "22"}], {max: 100, la: "Customers tested", lb: "Exceptions reported"});
+stack("c-find", [{label: "High", value: 5, cls: "fail"}, {label: "Medium", value: 3, cls: "warn"}, {label: "Low", value: 1, cls: "pass"}]);
+hbars("c-rates", [{"label": "C05 Enhanced checks", "value": 16.0, "text": "16.0%", "cls": "fail", "tip": "Ineffective: 13 of 81 failed"}, {"label": "C15 Action tracking", "value": 15.0, "text": "15.0%", "cls": "fail", "tip": "Ineffective: 6 of 40 failed"}, {"label": "C02 Change approval", "value": 14.3, "text": "14.3%", "cls": "fail", "tip": "Ineffective: 2 of 14 failed"}, {"label": "C01 Risk assessment", "value": 11.1, "text": "11.1%", "cls": "warn", "tip": "Needs improvement: 1 of 9 failed"}, {"label": "C14 Committee reporting", "value": 11.1, "text": "11.1%", "cls": "fail", "tip": "Ineffective: 1 of 9 failed"}, {"label": "C06 Scheduled reviews", "value": 7.3, "text": "7.3%", "cls": "fail", "tip": "Ineffective: 290 of 4,000 failed"}, {"label": "C16 AI alert closures", "value": 7.0, "text": "7.0%", "cls": "fail", "tip": "Ineffective: 21 of 300 failed"}, {"label": "C12 Reporting to the NCA", "value": 6.6, "text": "6.6%", "cls": "warn", "tip": "Needs improvement: 9 of 137 failed"}, {"label": "C10 Alert deadlines", "value": 6.4, "text": "6.4%", "cls": "warn", "tip": "Needs improvement: 123 of 1,920 failed"}, {"label": "C13 Payment blocks", "value": 5.6, "text": "5.6%", "cls": "warn", "tip": "Needs improvement: 1 of 18 failed"}, {"label": "C07 Trigger reviews", "value": 4.5, "text": "4.5%", "cls": "warn", "tip": "Needs improvement: 27 of 599 failed"}, {"label": "C04 Risk scoring", "value": 4.0, "text": "4.0%", "cls": "fail", "tip": "Ineffective: 160 of 4,000 failed"}, {"label": "C11 Alert decisions", "value": 3.0, "text": "3.0%", "cls": "warn", "tip": "Needs improvement: 41 of 1,360 failed"}, {"label": "C17 Training", "value": 2.6, "text": "2.6%", "cls": "warn", "tip": "Needs improvement: 11 of 420 failed"}, {"label": "C18 Record keeping", "value": 1.3, "text": "1.3%", "cls": "warn", "tip": "Needs improvement: 4 of 300 failed"}, {"label": "C09 Monitoring rules", "value": 1.3, "text": "1.3%", "cls": "warn", "tip": "Needs improvement: 25 of 1,945 failed"}, {"label": "C08 Data completeness", "value": 1.2, "text": "1.2%", "cls": "fail", "tip": "Ineffective: 3,412 of 284,529 failed"}, {"label": "C03 Identity check", "value": 0.0, "text": "0.0%", "cls": "hi", "tip": "Effective: 0 of 800 failed"}], {max: 18});
+hbars("c-days", [{"label": "18 Mar", "value": 30, "text": "30", "cls": "", "tip": "18 Mar: 30 BACS credits, all monitored"}, {"label": "19 Mar", "value": 37, "text": "37", "cls": "", "tip": "19 Mar: 37 BACS credits, all monitored"}, {"label": "20 Mar", "value": 103, "text": "103", "cls": "", "tip": "20 Mar: 103 BACS credits, all monitored"}, {"label": "23 Mar", "value": 558, "text": "558", "cls": "fail", "tip": "23 Mar: 558 BACS credits, none monitored"}, {"label": "24 Mar", "value": 547, "text": "547", "cls": "fail", "tip": "24 Mar: 547 BACS credits, none monitored"}, {"label": "25 Mar", "value": 548, "text": "548", "cls": "fail", "tip": "25 Mar: 548 BACS credits, none monitored"}, {"label": "26 Mar", "value": 565, "text": "565", "cls": "fail", "tip": "26 Mar: 565 BACS credits, none monitored"}, {"label": "27 Mar", "value": 1129, "text": "1,129", "cls": "fail", "tip": "27 Mar: 1,129 BACS credits, none monitored"}, {"label": "30 Mar", "value": 33, "text": "33", "cls": "fail", "tip": "30 Mar: 33 BACS credits, none monitored"}, {"label": "31 Mar", "value": 32, "text": "32", "cls": "fail", "tip": "31 Mar: 32 BACS credits, none monitored"}, {"label": "1 Apr", "value": 40, "text": "40", "cls": "", "tip": "1 Apr: 40 BACS credits, all monitored"}, {"label": "2 Apr", "value": 172, "text": "172", "cls": "", "tip": "2 Apr: 172 BACS credits, all monitored"}, {"label": "7 Apr", "value": 44, "text": "44", "cls": "", "tip": "7 Apr: 44 BACS credits, all monitored"}]);
+hbars("c-ai", [{"label": "Version 2.1, small business", "value": 16.5, "text": "16.5% (16 of 97)", "cls": "fail"}, {"label": "Version 2.1, personal", "value": 6.2, "text": "6.3% (3 of 48)", "cls": ""}, {"label": "Version 1.0, small business", "value": 2.0, "text": "2.0% (2 of 101)", "cls": ""}, {"label": "Version 1.0, personal", "value": 0.0, "text": "0.0% (0 of 54)", "cls": ""}], {max: 20});
+</script>
+<script src="links.js"></script>
+</body>
+</html>

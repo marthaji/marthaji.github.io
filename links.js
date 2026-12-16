@@ -12,6 +12,7 @@ const LINKS = {
   notes_repo: "https://github.com/marthaji/congenial-lamp",  // "Ledgers, judgement, and the human side of audit"
 
   // Project links (leave empty until the project is uploaded)
+  aml_tableau: "",       // paste the Tableau Public link here once the dashboard is published
   mifidpru_repo: "",     // e.g. "https://github.com/marthaji/mifidpru-disclosure-analytics"
   mifidpru_report: "",   // e.g. "https://github.com/marthaji/mifidpru-disclosure-analytics/blob/main/report/internal_audit_report.md"
   mifidpru_tableau: "",  // the link to that one Tableau dashboard
