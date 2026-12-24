@@ -42,13 +42,13 @@
 {
   // TO ADD AN ITEM: copy one { ... } block below, change the details, and keep the commas between blocks.
   // type: "Book", "Magazine", "Report", "Standard", "Podcast" or "Article"
-  // topic: "Audit", "Regulation", "Financial services", "Tax", "Sustainability", "Data" or "Career"
+  // topic: "Audit", "Regulation", "Asset management", "Tax", "Sustainability", "Data" or "Career"
   // status: "Reading", "Listening", "Finished" or "Want to read"
   // about: what it is. takeaway: your own one-line takeaway (optional, shown as a quote)
   // link: optional web address ("" for none)
   const items = [
     { title: "The Fund Industry: How Your Money Is Managed (2nd edition)", by: "Robert Pozen and Theresa Hamacher (Wiley)", type: "Book",
-      topic: "Financial services", status: "Reading", link: "https://www.wiley.com/en-gb/The+Fund+Industry%3A+How+Your+Money+is+Managed%2C+2nd+Edition-p-9781118929940",
+      topic: "Asset management", status: "Reading", link: "https://www.wiley.com/en-gb/The+Fund+Industry%3A+How+Your+Money+is+Managed%2C+2nd+Edition-p-9781118929940",
       about: "A tour of how funds are built, invested, sold, serviced and regulated, from mutual funds and money market funds to ETFs and hedge funds.",
       takeaway: "" },
     { title: "Tax Adviser", by: "Chartered Institute of Taxation and Association of Taxation Technicians", type: "Magazine",
@@ -56,7 +56,7 @@
       about: "The monthly journal of the CIOT and ATT, covering UK and international tax developments for tax professionals.",
       takeaway: "" },
     { title: "The Outthinking Investor", by: "PGIM", type: "Podcast",
-      topic: "Financial services", status: "Listening", link: "https://www.pgim.com/podcast/outthinking-investor",
+      topic: "Asset management", status: "Listening", link: "https://www.pgim.com/podcast/outthinking-investor",
       about: "Conversations with economists, policymakers and investors on markets, geopolitics, policy and portfolio risk.",
       takeaway: "" },
     { title: "EY Sustainability Matters", by: "EY", type: "Podcast",
@@ -65,7 +65,7 @@
       takeaway: "" },
   ];
 
-  const topics = ["All", "Financial services", "Tax", "Sustainability", "Audit", "Regulation", "Data", "Career"];
+  const topics = ["All", "Asset management", "Tax", "Sustainability", "Audit", "Regulation", "Data", "Career"];
   const states = ["All", "Reading", "Listening", "Finished", "Want to read"];
   let topic = "All", state = "All";
   const list = document.getElementById("list"), none = document.getElementById("none");

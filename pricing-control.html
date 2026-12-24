@@ -26,7 +26,7 @@
 
   <p><a class="btn main" href="#" data-link="pricing_repo">View code on GitHub</a></p>
 
-  <nav class="toc" aria-label="Sections"><a href="#what">What happened</a><a href="#nav">NAV impact</a><a href="#controls">The eight controls</a><a href="#tests">Testing</a><a href="#stale">Stale-price analytics</a><a href="#overrides">Overrides</a><a href="#sampling">Why test everything</a><a href="#design">Design vs operation</a><a href="#build">How I built it</a></nav>
+  <nav class="toc" aria-label="Sections"><a href="#what">What happened</a><a href="#nav">NAV impact</a><a href="#controls">The eight controls</a><a href="#tests">Testing</a><a href="#stale">Stale-price analytics</a><a href="#overrides">Overrides</a><a href="#sampling">Why test everything</a><a href="#design">Design vs operation</a></nav>
 
   <section class="sec" id="what">
     <h2>What happened</h2>
@@ -127,17 +127,6 @@
     </div>
   </section>
 
-  <section class="sec" id="build">
-    <h2>How I built it</h2>
-    <ul>
-      <li><b>Dummy data in Python:</b> prices for 250 bonds over 173 business days, plus exception logs, overrides, configuration changes, IT tickets, NAV sign-offs, committee minutes and dealing records.</li>
-      <li><b>Tests in Python (pandas):</b> each control test run on the full population, with exception lists saved as working-paper evidence.</li>
-      <li><b>Tests rebuilt in Excel:</b> live formulas reproduce the same exception counts, so a reviewer can follow every step.</li>
-      <li><b>NAV maths:</b> overvaluation, materiality and compensation calculated from the dealing data.</li>
-    </ul>
-  </section>
-
-  <p class="muted" style="font-size:14px;margin-top:40px"><em>I set the question and scope and make the final judgements. AI writes the code and does the routine analysis. For learning and professional development only, not for commercial use.</em></p>
 </main>
 
 <footer><div class="wrap">Fictional case study with dummy data. Personal learning project.</div></footer>

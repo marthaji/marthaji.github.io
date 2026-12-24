@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fees control failure | Martha Ji, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Martha Ji, CA</a>
+  <nav><a href="index.html">Home</a><a href="about.html">About me</a><a href="projects.html" aria-current="page">Audit projects</a><a href="field-notes.html">Field Notes</a><a href="reading-list.html">Reading list</a><a href="interviews.html">Interviews</a><a href="rest-is-history.html">History</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p><a href="projects.html">← All projects</a></p>
+  <p style="margin:0 0 6px;color:#d9ecee"><time datetime="2026-12-23">23 December 2026</time></p>
+  <h1>Fees control failure: recalculating every fee</h1>
+  <p>An internal audit of management fees, fund expenses, wealth client fees and performance fees at a fictional UK manager. I recalculated every fee from source documents in Python and Excel, and found £3.46m overcharged. The errors are modelled on real SEC and FCA cases; the firm and all figures are fictional.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="figs"><div><b>£3.46m</b>overcharged in nine months</div><div><b>4</b>fee streams, every fee recalculated</div><div><b>12</b>controls tested, 1 effective</div><div><b>8</b>real cases behind the risks</div></div>
+
+  <p><a class="btn main" href="#" data-link="fees_repo">View code on GitHub</a> <a class="btn" href="#" data-link="fees_report">Read the audit report</a> <a class="btn" href="#" data-link="fees_tableau">Tableau dashboard</a></p>
+
+  <nav class="toc" aria-label="Sections"><a href="#why">Why fees</a><a href="#impact">The result</a><a href="#controls">The controls</a><a href="#tests">Testing</a><a href="#mgmt">Management fees</a><a href="#exp">Expenses</a><a href="#wealth">Wealth fees</a><a href="#perf">Performance fees</a><a href="#findings">Findings</a><a href="#cases">Real cases</a></nav>
+
+  <section class="sec" id="why">
+    <h2>Why audit fees?</h2>
+    <p class="lede">Fees come straight out of investors' money, so every error harms someone. Regulators keep finding the same failures: rate changes that never reach the billing system, discounts that aren't applied, expenses the manager should have paid, and performance fees worked out on the wrong numbers.</p>
+    <p>I built a fictional UK manager, Ashcombe Investment Partners, with four fee streams: <b>management fees</b> on fund assets, <b>fund expenses</b>, <b>wealth client advisory fees</b> and <b>performance fees</b>. I simulated nine months of data and planted errors modelled on real SEC and FCA cases. Then I audited it as an internal auditor would, recalculating every fee from source documents.</p>
+  </section>
+
+  <section class="sec" id="impact">
+    <h2>The result: £3.46m overcharged in nine months</h2>
+    <div class="fig">
+      <h3>Performance fees were the biggest single error, but the failures ran through every stream</h3>
+      <p class="cap">Net overcharge to funds and clients, 1 January to 30 September 2026 (£).</p>
+      <div id="c-imp"></div>
+      <p class="src">Management fees are net of an £18,786 undercharge. Simulated data; the firm is fictional.</p>
+    </div>
+    <div class="callout bad"><b>The pattern:</b> fee income reached the ledger correctly every month. What went wrong was upstream: the rates, terms and inputs feeding each calculation. Every check that failed was checking the system against itself.</div>
+  </section>
+
+  <section class="sec" id="controls">
+    <h2>The twelve controls tested</h2>
+    <div class="fig">
+      <h3>Only the general ledger reconciliation worked</h3>
+      <div class="flow"><div class='bad'><b>C1 Rate set-up</b><small>New fee rates loaded from source, second-person approval</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>F02 rate cut and 38 client discounts never loaded</small></div><div class='bad'><b>C2 Fee engine change</b><small>Configuration changes tested</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>360-day year after migration</small></div><div class='bad'><b>C3 Daily accrual check</b><small>Accrual ÷ NAV vs rate</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>Checks against the system's own rate</small></div><div class=''><b>C4 GL reconciliation</b><small>Billing vs general ledger</small><br><span class='pill pass' style='margin-top:6px'>Worked</span><br><small>108 of 108 months agree</small></div><div class='bad'><b>C5 Expense eligibility</b><small>Invoice checked to prospectus list</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>No list in the system</small></div><div class='bad'><b>C6 Duplicate check</b><small>Same invoice paid twice</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>Matches internal ID only</small></div><div class='bad'><b>C7 Invoice approval</b><small>Approver ≠ preparer</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>Self-approval allowed</small></div><div class='bad'><b>C8 OCF cap</b><small>Quarterly check and rebate</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>Not performed in 2026</small></div><div class='bad'><b>C9 Household links</b><small>Breakpoints on family assets</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>Checked at onboarding only</small></div><div class='bad'><b>C10 Account closure</b><small>Billing stops on closure</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>Flag lost for 9 accounts</small></div><div class='bad'><b>C11 Billing run review</b><small>Totals vs last quarter</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>Can't see double billing</small></div><div class='bad'><b>C12 Performance fee review</b><small>Independent recalculation</small><br><span class='pill fail' style='margin-top:6px'>Failed</span><br><small>Re-adds the PM's spreadsheet</small></div></div>
+      <div class="legend"><span><i class="k-pass"></i>Worked</span><span><i class="k-fail"></i>Failed (design, operation or both)</span></div>
+      <p class="src">A thirteenth control, tracking value-assessment decisions into billing, was assessed on design only. The full risk and control matrix is in the Excel working papers.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="tests">
+    <h2>How each stream was tested</h2>
+    <p class="lede">For every stream I recalculated the fee from source documents only: the prospectus, the official NAV, signed client agreements, the tariff and custodian AUM. I then compared my figure with what the system charged. Any difference over £1 is an exception.</p>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>Test</th><th>Stream</th><th>Population</th><th>Method</th><th>Result</th></tr></thead><tbody><tr><td><b>T1</b></td><td>Management fees</td><td>3,276 share-class days</td><td>Every daily accrual recalculated: official NAV × prospectus rate ÷ 365</td><td><span class='pill fail'>472 exceptions</span></td></tr><tr><td><b>T1b</b></td><td>Management fees</td><td>108 class-months</td><td>Billing system reconciled to the general ledger</td><td><span class='pill pass'>0 exceptions</span></td></tr><tr><td><b>T2</b></td><td>Fund expenses</td><td>288 invoices, £2.83m</td><td>Eligibility lookup, duplicate match, preparer vs approver</td><td><span class='pill fail'>29 exceptions</span></td></tr><tr><td><b>T2d</b></td><td>Fund expenses</td><td>12 share classes</td><td>OCF recalculated and compared with the cap</td><td><span class='pill fail'>2 breaches</span></td></tr><tr><td><b>T3</b></td><td>Wealth fees</td><td>7,500 account-quarters</td><td>Every client bill recalculated from tariff, agreement and custodian AUM</td><td><span class='pill fail'>247 exceptions</span></td></tr><tr><td><b>T4</b></td><td>Performance fees</td><td>6 vehicles</td><td>Every fee recalculated: high-water mark, hurdle, net return, official NAV</td><td><span class='pill fail'>4 exceptions</span></td></tr></tbody></table></div></div>
+    <div class="callout"><b>Why not a sample?</b> Fee errors cluster. A rate that was never changed affects every day after one date. The F02 error was 92 of 3,276 class-days, so a 25-item sample had about a 1 in 2 chance of missing it completely. Recalculating everything also gives the exact refund, which a sample can't.</div>
+  </section>
+
+  <section class="sec" id="mgmt">
+    <h2>Management fees (T1)</h2>
+    <div class="fig">
+      <h3>One unapplied rate cut caused most of the management fee overcharge</h3>
+      <p class="cap">Net difference between billed and correct accruals, by cause (£).</p>
+      <div id="c-t1"></div>
+      <p class="src">The Board cut the Global Growth retail fee from 0.85% to 0.70% on 1 July after its assessment of value. The fee engine kept charging 0.85%. The daily check passed, because it compared the accrual with the 0.85% held in the system.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="exp">
+    <h2>Fund expenses (T2)</h2>
+    <div class="grid2">
+      <div class="fig">
+        <h3>£270k of invoices should never have been paid by the funds</h3>
+        <div id="c-t2"></div>
+        <p class="src">288 invoices tested. Self-approved invoices are a control failure, but no loss was found on them.</p>
+      </div>
+      <div class="fig">
+        <h3>The Sustainable Bond Fund broke its fee cap</h3>
+        <p class="cap">Ongoing charges figure (OCF), annualised, against the prospectus cap.</p>
+        <div id="c-ocf"></div>
+        <p class="src">The manager should have paid back the excess: £169,498. The quarterly check stopped when the analyst who ran it left.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="wealth">
+    <h2>Wealth client fees (T3)</h2>
+    <div class="fig">
+      <h3>101 clients were overcharged, for four different reasons</h3>
+      <p class="cap">Overcharge by cause, all 7,500 account-quarters (£).</p>
+      <div id="c-t3"></div>
+      <p class="src">Fee due = tariff fee on household assets × account's share × (1 − agreed discount) × billable days ÷ 365. The billing run review only compared totals with last quarter, so it couldn't see 23 clients billed twice.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="perf">
+    <h2>Performance fees (T4)</h2>
+    <div class="fig">
+      <h3>Four of six performance fees were wrong, by £2.70m in total</h3>
+      <p class="cap">Fee charged vs fee recalculated, year to 30 September 2026.</p>
+      <div id="c-t4"></div>
+      <p class="src">A performance fee is only earned above the higher of the high-water mark (the best previous price) and a hurdle (a minimum return). P02 started the year below its high-water mark, but the spreadsheet ignored it.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="findings">
+    <h2>Findings</h2>
+    <p class="lede">Overall opinion: <b>Unsatisfactory</b>. Two High and four Medium findings, with £3.46m to refund before interest.</p>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th></th><th>Rating</th><th>Finding</th><th>Refund £</th></tr></thead><tbody><tr><td><b>F1</b></td><td><span class='pill High'>High</span></td><td><b>Performance fees not independently recalculated</b><br><span class='muted'>High-water mark ignored, hurdle left out, return measured before fees, draft NAV used. 4 of 6 fees wrong.</span></td><td style='text-align:right;white-space:nowrap'>£2,703,300</td></tr><tr><td><b>F2</b></td><td><span class='pill High'>High</span></td><td><b>Fee rate changes not applied in billing</b><br><span class='muted'>Board's AMC cut for a retail class never loaded (£184,745). 38 agreed client discounts never keyed in (£30,104).</span></td><td style='text-align:right;white-space:nowrap'>£214,849</td></tr><tr><td><b>F3</b></td><td><span class='pill Medium'>Medium</span></td><td><b>Fund expenses: ineligible, duplicate, self-approved</b><br><span class='muted'>14 manager costs charged to funds; 6 invoices paid twice; 9 invoices approved by the person who raised them.</span></td><td style='text-align:right;white-space:nowrap'>£269,763</td></tr><tr><td><b>F4</b></td><td><span class='pill Medium'>Medium</span></td><td><b>OCF cap breached, rebate not paid</b><br><span class='muted'>Sustainable Bond Fund OCF 0.62% vs 0.55% cap (retail) and 0.47% vs 0.40% (institutional).</span></td><td style='text-align:right;white-space:nowrap'>£169,498</td></tr><tr><td><b>F5</b></td><td><span class='pill Medium'>Medium</span></td><td><b>Wealth billing errors</b><br><span class='muted'>Households not linked for breakpoints; billing after closure; 23 clients billed twice in a re-run.</span></td><td style='text-align:right;white-space:nowrap'>£85,735</td></tr><tr><td><b>F6</b></td><td><span class='pill Medium'>Medium</span></td><td><b>Fee engine set-up and daily check</b><br><span class='muted'>360-day year after a migration; stale NAV feed; 3 missed accruals (an undercharge).</span></td><td style='text-align:right;white-space:nowrap'>£12,096</td></tr></tbody></table></div></div>
+    <p>Three root causes sit behind them: <b>decisions don't reach billing</b> (no one owns the step from "agreed" to "rate changed"), <b>reviews check arithmetic, not inputs</b>, and <b>system checks are too narrow</b>.</p>
+  </section>
+
+  <section class="sec" id="cases">
+    <h2>The real cases behind the risk assessment</h2>
+    <div class="fig"><div class="scroll"><table class="tbl"><thead><tr><th>Year</th><th></th><th>Firm</th><th>What went wrong</th><th>Like</th></tr></thead><tbody><tr><td>2019</td><td>FCA</td><td><b>Henderson Investment Funds</b></td><td>Retail investors kept paying active fees after active management was cut back</td><td>F2</td></tr><tr><td>2021</td><td>SEC</td><td><b>Soteira Capital</b></td><td>Overstated returns produced excess performance fees</td><td>F1</td></tr><tr><td>2021</td><td>SEC</td><td><b>Global Infrastructure Management</b></td><td>Fees not offset against management fees as fund documents required</td><td>F1, F2</td></tr><tr><td>2023</td><td>SEC</td><td><b>Wells Fargo Advisors</b></td><td>Agreed discounts never entered into billing: 10,900+ accounts, $26.8m</td><td>F2</td></tr><tr><td>2025</td><td>SEC</td><td><b>One Thousand &amp; One Voices</b></td><td>Outsourced services, PR and legal costs charged to funds</td><td>F3</td></tr><tr><td>2025</td><td>SEC</td><td><b>TZP Management</b></td><td>Fee offsets left out interest and duplicated reductions</td><td>F1</td></tr><tr><td>2026</td><td>SEC</td><td><b>Papamarkou Wellner</b></td><td>Referral fees not offset as client agreements promised</td><td>F2</td></tr></tbody></table></div>
+    <p class="src">The SEC's 2018 risk alert on advisory fees gave the starting list of risks. Summaries are my own, from SEC and FCA publications.</p></div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">Fictional case study with simulated data. Personal learning project.</div></footer>
+<script src="charts.js"></script>
+<script>
+{
+
+hbars("c-imp", [{label: "Performance fees", value: 2703300.0, text: "£2.70m", cls: "fail"}, {label: "Fund expenses", value: 439260.66, text: "£439k", cls: "fail"}, {label: "Management fees", value: 196841.69, text: "£197k", cls: "fail"}, {label: "Wealth advisory fees", value: 115838.68, text: "£116k", cls: "fail"}]);
+hbars("c-t1", [{label: "Rate cut not loaded (F02 retail)", value: 184745.3, text: "£185k", cls: "fail"}, {label: "360-day year (F03)", value: 27550.92, text: "£28k", cls: "fail"}, {label: "Stale NAV (F04 inst.)", value: 3331.54, text: "£3k", cls: "fail"}, {label: "Missed accruals (F06 inst.)", value: 18786.07, text: "−£19k (undercharge)", cls: "warn"}], {max: 200000});
+hbars("c-t2", [{label: "Not allowed by prospectus (14)", value: 214257.83, text: "£214k", cls: "fail"}, {label: "Paid twice (6)", value: 55504.74, text: "£56k", cls: "fail"}, {label: "Self-approved (9), no loss", value: 83014.71, text: "£83k", cls: "warn"}]);
+pairbars("c-ocf", [{label: "F05 Retail", a: 0.6169, b: 0.55, at: "0.62%", bt: "cap 0.55%"}, {label: "F05 Institutional", a: 0.4669, b: 0.40, at: "0.47%", bt: "cap 0.40%"}], {max: 0.7, la: "OCF charged", lb: "Prospectus cap"});
+hbars("c-t3", [{label: "Billed twice in Q2 re-run (23)", value: 34640.02, text: "£35k", cls: "fail"}, {label: "Agreed discount not applied (38)", value: 30103.9, text: "£30k", cls: "fail"}, {label: "Billed after closing (9)", value: 27042.01, text: "£27k", cls: "fail"}, {label: "Household not linked (32)", value: 24052.75, text: "£24k", cls: "fail"}]);
+pairbars("c-t4", [{"label": "P01: correct", "a": 2592000.0, "b": 2592000.0, "at": "\u00a32.59m", "bt": "\u00a32.59m"}, {"label": "P02: High-water mark not applied", "a": 1558000.0, "b": 418000.0, "at": "\u00a31.56m", "bt": "\u00a3418k"}, {"label": "P03: Return measured before management fee", "a": 457800.0, "b": 325500.0, "at": "\u00a3458k", "bt": "\u00a3326k"}, {"label": "P04: Hurdle not applied", "a": 2982000.0, "b": 1722000.0, "at": "\u00a32.98m", "bt": "\u00a31.72m"}, {"label": "P05: End NAV not the official NAV", "a": 291600.0, "b": 120600.0, "at": "\u00a3292k", "bt": "\u00a3121k"}, {"label": "P06: correct", "a": 0.0, "b": 0.0, "at": "\u00a30", "bt": "\u00a30"}], {max: 3100000, la: "Charged", lb: "Correct"});
+
+}
+</script>
+<script src="links.js"></script>
+</body>
+</html>

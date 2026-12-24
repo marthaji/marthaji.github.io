@@ -26,7 +26,7 @@
 
   <p><a class="btn main" href="#" data-link="esg_repo">View code on GitHub</a> <a class="btn" href="#" data-link="esg_report">Read the full report</a> <a class="btn" href="#" data-link="esg_tableau">Tableau dashboard</a></p>
 
-  <nav class="toc" aria-label="Sections"><a href="#cycle">Audit cycle</a><a href="#scope">Scope and risks</a><a href="#controls">Controls</a><a href="#results">Results</a><a href="#claims">Claims vs evidence</a><a href="#esma">Naming rules</a><a href="#screen">Holdings screen</a><a href="#trend">Headroom</a><a href="#recon">Reconciliations</a><a href="#web">Website</a><a href="#findings">Findings</a><a href="#build">How I built it</a></nav>
+  <nav class="toc" aria-label="Sections"><a href="#cycle">Audit cycle</a><a href="#scope">Scope and risks</a><a href="#controls">Controls</a><a href="#results">Results</a><a href="#claims">Claims vs evidence</a><a href="#esma">Naming rules</a><a href="#screen">Holdings screen</a><a href="#trend">Headroom</a><a href="#recon">Reconciliations</a><a href="#web">Website</a><a href="#findings">Findings</a></nav>
 
   <section class="sec" id="cycle">
     <h2>The audit cycle</h2>
@@ -169,31 +169,6 @@
     </div>
   </section>
 
-  <section class="sec" id="build">
-    <h2>How I built it</h2>
-    <div class="grid2">
-      <div class="fig">
-        <h3>Tools</h3>
-        <ul>
-          <li><b>Python (pandas):</b> extracted the 853-page annual report, parsed every holding line, reconciled it to the audited totals, and ran the screen and every test. Built-in assertions stop the run if a total doesn't tie.</li>
-          <li><b>Excel:</b> working papers with 498 live formulas (SUMIFS look-ups, pass/fail logic, risk scoring) and zero errors after recalculation. Blue cells are inputs; everything else recalculates.</li>
-          <li><b>Tableau:</b> anonymised extracts and a four-dashboard design: claims vs evidence, naming test, holdings screen, audit summary.</li>
-          <li><b>Jupyter notebook:</b> re-runs the whole audit top to bottom.</li>
-        </ul>
-      </div>
-      <div class="fig">
-        <h3>Limitations</h3>
-        <ul>
-          <li>Public sources only; no access to the manager's screening data, impact ratings or breach logs.</li>
-          <li>Holdings are tested at one date (year end), so trades during the year are not visible.</li>
-          <li>Issuer revenue splits come from public filings and company descriptions.</li>
-          <li>The manager, fund and issuers are anonymised on this page. Findings are framed as learning, not as conclusions about any firm.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <p class="muted" style="font-size:14px;margin-top:40px"><em>I set the question and scope and make the final judgements. AI writes the code and does the routine analysis. For learning and professional development only, not for commercial use.</em></p>
 </main>
 
 <footer><div class="wrap">Personal learning project using public information only. The manager, fund and issuers are not named. Not affiliated with any firm.</div></footer>
